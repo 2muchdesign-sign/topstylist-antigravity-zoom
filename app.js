@@ -66,30 +66,63 @@
       vid.preload = 'none';
     }
   });
+  var pendingHighlights = new WeakMap();
+  var visibleHighlights = new WeakSet();
+
+  function loadHighlight(video) {
+    var pending = pendingHighlights.get(video);
+    if (pending) return pending;
+
+    var src = video.dataset.previewSrc;
+    pending = fetch(src, { priority: 'high' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('Video preview unavailable');
+        return response.blob();
+      })
+      .then(function (blob) {
+        video.src = URL.createObjectURL(blob);
+      })
+      .catch(function () {
+        video.src = src;
+      });
+    pendingHighlights.set(video, pending);
+    return pending;
+  }
+
   var videoObs = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       var vid = entry.target;
       if (entry.isIntersecting && !reducedMotion.matches) {
-        if (vid.preload === 'none') vid.preload = 'metadata';
-        vid.play().catch(function () {});
+        if (vid.dataset.previewSrc) {
+          visibleHighlights.add(vid);
+          loadHighlight(vid).then(function () {
+            if (visibleHighlights.has(vid) && !reducedMotion.matches) {
+              vid.play().catch(function () {});
+            }
+          });
+        } else {
+          if (vid.preload === 'none') vid.preload = 'metadata';
+          vid.play().catch(function () {});
+        }
       } else {
+        visibleHighlights.delete(vid);
         if (!vid.paused) vid.pause();
       }
     });
   }, { threshold: 0.22 });
 
-  // Warm nearby highlight cards without fetching slides that are still offscreen.
+  // Request the small loops early and let them buffer ahead of longer videos.
   var highlightPreload = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting || reducedMotion.matches) return;
-      entry.target.preload = 'auto';
+      loadHighlight(entry.target);
       highlightPreload.unobserve(entry.target);
     });
   }, { rootMargin: '260px 0px' });
 
   autoVideos.forEach(function (vid) {
     videoObs.observe(vid);
-    if (vid.closest('.highlight-card')) highlightPreload.observe(vid);
+    if (vid.dataset.previewSrc) highlightPreload.observe(vid);
   });
 
   var awardVideo = document.querySelector('.js-award-video');
