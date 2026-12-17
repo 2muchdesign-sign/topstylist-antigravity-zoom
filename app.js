@@ -230,7 +230,7 @@
     var moved = false;
 
     rail.addEventListener('mousedown', function (e) {
-      if (e.target.closest('button:not(.work-card__open, .media-card--video)')) return;
+      if (e.target.closest('button:not(.work-card__open, .media-card--video, .reel-card--preview)')) return;
       isDown = true;
       moved = false;
       startX = e.pageX;

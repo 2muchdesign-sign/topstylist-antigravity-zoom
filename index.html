@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Sofia+Sans+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=oro-card" />
+  <link rel="stylesheet" href="styles.css?v=academy-previews" />
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" focusable="false">
@@ -455,45 +455,49 @@
           </div>
 
           <div class="h-rail" id="academyGallery" data-gallery data-cursor="Листайте">
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/enrico.mp4" poster="assets/posters/enrico.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">ИТАЛИЯ</span><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Энрико Фиккара</h4>
-                <p>Стилист, арт-директор и преподаватель Академии Aldo Coppola Italy</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/enrico.mp4" data-title="Тренинг Энрико Фиккара" data-sub="Арт-директор и преподаватель Aldo Coppola Italy">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/enrico.mp4" data-title="Тренинг Энрико Фиккара" data-sub="Арт-директор и преподаватель Aldo Coppola Italy" aria-label="Смотреть видео — Энрико Фиккара">
+              <video data-motion-preview src="assets/academy/previews/enrico.mp4" poster="assets/academy/previews/enrico-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/enrico-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__top"><span class="badge badge--red">ИТАЛИЯ</span></span>
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Энрико Фиккара</strong>
+                <span class="reel-card__description">Стилист, арт-директор и преподаватель Академии Aldo Coppola Italy</span>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/kochegov.mp4" poster="assets/posters/kochegov.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">ЗА КУЛИСАМИ</span><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Константин Кочегов</h4>
-                <p>Эксперт по волосам для модных показов, глянца и знаменитостей</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/kochegov.mp4" data-title="Тренинг Константина Кочегова" data-sub="Бэкстейдж-эксперт модных показов и глянца">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/kochegov.mp4" data-title="Тренинг Константина Кочегова" data-sub="Бэкстейдж-эксперт модных показов и глянца" aria-label="Смотреть видео — Константин Кочегов">
+              <video data-motion-preview src="assets/academy/previews/kochegov.mp4" poster="assets/academy/previews/kochegov-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/kochegov-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__top"><span class="badge badge--red">ЗА КУЛИСАМИ</span></span>
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Константин Кочегов</strong>
+                <span class="reel-card__description">Эксперт по волосам для модных показов, глянца и знаменитостей</span>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/pyak.mp4" poster="assets/posters/pyak.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">УКЛАДКИ</span><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Виола Пяк</h4>
-                <p>Топ-стилист, селебрити-стилист, преподаватель укладок и причёсок</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/pyak.mp4" data-title="Тренинг Виолы Пяк" data-sub="Селебрити-укладки и причёски">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/pyak.mp4" data-title="Тренинг Виолы Пяк" data-sub="Селебрити-укладки и причёски" aria-label="Смотреть видео — Виола Пяк">
+              <video data-motion-preview src="assets/academy/previews/pyak.mp4" poster="assets/academy/previews/pyak-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/pyak-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__top"><span class="badge badge--red">УКЛАДКИ</span></span>
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Виола Пяк</strong>
+                <span class="reel-card__description">Топ-стилист, селебрити-стилист, преподаватель укладок и причёсок</span>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/makeup.mp4" poster="assets/posters/makeup.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">МАКИЯЖ</span><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Макияж и цельный образ</h4>
-                <p>Комплексная работа команды над целостным подиумным образом</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/makeup.mp4" data-title="Тренинг по макияжу в Академии" data-sub="Академия Aldo Coppola в России">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/makeup.mp4" data-title="Тренинг по макияжу в Академии" data-sub="Академия Aldo Coppola в России" aria-label="Смотреть видео — Макияж и цельный образ">
+              <video data-motion-preview src="assets/academy/previews/makeup.mp4" poster="assets/academy/previews/makeup-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/makeup-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__top"><span class="badge badge--red">МАКИЯЖ</span></span>
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Макияж и цельный образ</strong>
+                <span class="reel-card__description">Комплексная работа команды над целостным подиумным образом</span>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
           </div>
           <div class="rail-progress"><span data-progress-for="academyGallery"></span></div>
@@ -513,78 +517,78 @@
           </div>
 
           <div class="h-rail" id="academyTrendsGallery" data-gallery data-cursor="Листайте">
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/ac-trends-01.mp4" poster="assets/academy/trends/ac-trends-01.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Отработка тенденций · 01</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/ac-trends-01.mp4" data-title="Отработка тенденций · 01" aria-label="Смотреть видео — Отработка тенденций · 01">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-01.mp4" data-title="Отработка тенденций · 01" aria-label="Смотреть видео — Отработка тенденций · 01">
+              <video data-motion-preview src="assets/academy/previews/ac-trends-01.mp4" poster="assets/academy/previews/ac-trends-01-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-01-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Отработка тенденций · 01</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/ac-trends-02.mp4" poster="assets/academy/trends/ac-trends-02.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Отработка тенденций · 02</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/ac-trends-02.mp4" data-title="Отработка тенденций · 02" aria-label="Смотреть видео — Отработка тенденций · 02">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-02.mp4" data-title="Отработка тенденций · 02" aria-label="Смотреть видео — Отработка тенденций · 02">
+              <video data-motion-preview src="assets/academy/previews/ac-trends-02.mp4" poster="assets/academy/previews/ac-trends-02-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-02-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Отработка тенденций · 02</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/ac-trends-03.mp4" poster="assets/academy/trends/ac-trends-03.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Отработка тенденций · 03</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/ac-trends-03.mp4" data-title="Отработка тенденций · 03" aria-label="Смотреть видео — Отработка тенденций · 03">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-03.mp4" data-title="Отработка тенденций · 03" aria-label="Смотреть видео — Отработка тенденций · 03">
+              <video data-motion-preview src="assets/academy/previews/ac-trends-03.mp4" poster="assets/academy/previews/ac-trends-03-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-03-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Отработка тенденций · 03</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/ac-trends-04.mp4" poster="assets/academy/trends/ac-trends-04.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Отработка тенденций · 04</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/ac-trends-04.mp4" data-title="Отработка тенденций · 04" aria-label="Смотреть видео — Отработка тенденций · 04">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-04.mp4" data-title="Отработка тенденций · 04" aria-label="Смотреть видео — Отработка тенденций · 04">
+              <video data-motion-preview src="assets/academy/previews/ac-trends-04.mp4" poster="assets/academy/previews/ac-trends-04-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-04-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Отработка тенденций · 04</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/cut-color.mp4" poster="assets/academy/trends/cut-color.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Стрижка и окрашивание</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/cut-color.mp4" data-title="Стрижка и окрашивание" aria-label="Смотреть видео — Стрижка и окрашивание">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/cut-color.mp4" data-title="Стрижка и окрашивание" aria-label="Смотреть видео — Стрижка и окрашивание">
+              <video data-motion-preview src="assets/academy/previews/cut-color.mp4" poster="assets/academy/previews/cut-color-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/cut-color-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Стрижка и окрашивание</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/barvikha-cut-color.mp4" poster="assets/academy/trends/barvikha-cut-color.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Стрижка и окрашивание</h4>
-                <p>Aldo Coppola Барвиха</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/barvikha-cut-color.mp4" data-title="Стрижка и окрашивание" data-sub="Aldo Coppola Барвиха" aria-label="Смотреть видео — Стрижка и окрашивание, Aldo Coppola Барвиха">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/barvikha-cut-color.mp4" data-title="Стрижка и окрашивание" data-sub="Aldo Coppola Барвиха" aria-label="Смотреть видео — Стрижка и окрашивание, Aldo Coppola Барвиха">
+              <video data-motion-preview src="assets/academy/previews/barvikha-cut-color.mp4" poster="assets/academy/previews/barvikha-cut-color-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/barvikha-cut-color-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Стрижка и окрашивание</strong>
+                <span class="reel-card__description">Aldo Coppola Барвиха</span>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/vremena-goda.mp4" poster="assets/academy/trends/vremena-goda.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Времена Года</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/vremena-goda.mp4" data-title="Времена Года" aria-label="Смотреть видео — Времена Года">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/vremena-goda.mp4" data-title="Времена Года" aria-label="Смотреть видео — Времена Года">
+              <video data-motion-preview src="assets/academy/previews/vremena-goda.mp4" poster="assets/academy/previews/vremena-goda-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/vremena-goda-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Времена Года</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/academy/trends/barvikha.mp4" poster="assets/academy/trends/barvikha.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button></div>
-              <div class="reel-card__bottom">
-                <h4>Барвиха</h4>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/academy/trends/barvikha.mp4" data-title="Барвиха" aria-label="Смотреть видео — Барвиха">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/barvikha.mp4" data-title="Барвиха" aria-label="Смотреть видео — Барвиха">
+              <video data-motion-preview src="assets/academy/previews/barvikha.mp4" poster="assets/academy/previews/barvikha-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/barvikha-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Барвиха</strong>
+                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+              </span>
+            </button>
 
             <figure class="photo-card js-lightbox-img" data-src="assets/academy/photos/trends_01.jpg" data-caption="Отработка новых тенденций Aldo Coppola в Академии">
               <img src="assets/academy/photos/trends_01.jpg" alt="Отработка тенденций 1" loading="lazy" />
@@ -1641,6 +1645,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=oro-card" defer></script>
+  <script src="app.js?v=academy-previews" defer></script>
 </body>
 </html>
