@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Sofia+Sans+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=highlight-compact" />
+  <link rel="stylesheet" href="styles.css?v=campaign-hero" />
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" focusable="false">
@@ -61,7 +61,7 @@
         <div class="hero__content">
           <div class="eyebrow reveal-up">
             <span class="dot-red"></span>
-            ЧТО ВАЖНО ЗНАТЬ О РАБОТЕ ТОП-СТИЛИСТОВ В ALDO COPPOLA
+            О работе стилиста в Aldo Coppola
           </div>
 
           <h1 class="hero__title reveal-up">Пространство для <span class="hero__profession">парикмахеров-стилистов,</span> которые <span class="text-red">создают тренды</span></h1>
@@ -80,7 +80,7 @@
               <span>Доход и график</span>
             </a>
             <a href="#brand-films" class="btn btn--outline btn--lg">
-              <span>Узнать о бренде</span>
+              <span>О бренде</span>
             </a>
           </div>
 
@@ -105,11 +105,14 @@
         </div>
 
         <div class="hero__stage">
-          <div class="hero__frame" data-cursor="Смотреть видео">
+          <div class="hero__frame">
             <video
               class="hero__video js-autovideo"
-              src="assets/press-2026/2026-press-campaign.mp4"
-              poster="assets/press-2026/01_December_2025___San_Valentine_web.webp"
+              src="assets/press-2026/2026-press-campaign-hero.mp4"
+              poster="assets/press-2026/2026-press-campaign-hero.webp"
+              width="768"
+              height="432"
+              aria-hidden="true"
               muted
               loop
               playsinline
@@ -117,35 +120,20 @@
               preload="metadata"
             ></video>
             <div class="hero__frame-overlay">
-              <span class="badge badge--red hero__badge-top">PRESS CAMPAIGN 2026</span>
-              <button type="button" class="video-sound js-open-cinema" data-src="assets/press-2026/2026-press-campaign.mp4" data-title="Рекламная кампания Aldo Coppola 2026" data-sub="Официальный кампейн · Милан / Москва">
-                Со звуком
+              <a href="#pressGallery" class="badge badge--red hero__campaign-link">Press Campaign 2026</a>
+              <button type="button" class="hero__play" aria-label="Воспроизвести видео кампании" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>
               </button>
             </div>
           </div>
 
-          <!-- Floating Lookbook Card with Parallax -->
-          <div class="hero__float-card" data-parallax="-0.08">
-            <img src="assets/press-2026/01_December_2025___San_Valentine_web.webp" alt="Aldo Coppola Campaign 2026" />
+          <a href="#pressGallery" class="hero__float-card" data-parallax="-0.08" aria-label="Смотреть кадры рекламной кампании 2026">
+            <img src="assets/press-2026/2026-press-campaign-hero.webp" alt="" />
             <div class="hero__float-caption">
               <span>ALDO COPPOLA 2026</span>
               <small>Ph: Andrea Lanno</small>
             </div>
-          </div>
-
-          <!-- Rotating 3D Logo Badge -->
-          <div class="hero__3d-badge" data-parallax="0.06" title="3D-знак Aldo Coppola">
-            <video
-              class="js-autovideo"
-              src="assets/brand/logo-3d.mp4"
-              poster="assets/brand/site-logo.png"
-              muted
-              loop
-              playsinline
-              autoplay
-              preload="metadata"
-            ></video>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -1684,6 +1672,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=highlight-priority" defer></script>
+  <script src="app.js?v=campaign-hero" defer></script>
 </body>
 </html>

@@ -56,6 +56,14 @@
   revealEls.forEach(function (el) { revealObs.observe(el); });
 
   // 5. Viewport Autoplay Video Engine (lazy preload to prevent connection congestion)
+  var heroVideo = document.querySelector('.hero__video');
+  var heroPlay = document.querySelector('.hero__play');
+  heroPlay.hidden = !reducedMotion.matches;
+  heroVideo.addEventListener('playing', function () { heroPlay.hidden = true; });
+  heroPlay.addEventListener('click', function () {
+    heroVideo.play().catch(function () {});
+  });
+
   var autoVideos = document.querySelectorAll('.js-autovideo');
   autoVideos.forEach(function (vid) {
     if (reducedMotion.matches) {
@@ -102,7 +110,9 @@
           });
         } else {
           if (vid.preload === 'none') vid.preload = 'metadata';
-          vid.play().catch(function () {});
+          vid.play().catch(function (error) {
+            if (vid === heroVideo && error.name === 'NotAllowedError') heroPlay.hidden = false;
+          });
         }
       } else {
         visibleHighlights.delete(vid);
