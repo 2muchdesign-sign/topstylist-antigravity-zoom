@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Sofia+Sans+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=portrait-highlights" />
+  <link rel="stylesheet" href="styles.css?v=oro-card" />
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" focusable="false">
@@ -411,11 +411,10 @@
                 </div>
               </div>
               <div class="h-rail h-rail--compact" id="milanGallery" data-gallery data-cursor="DRAG">
-                <div class="media-card media-card--video" data-cursor="PLAY">
-                  <video class="js-autovideo" src="assets/brand-films/presentation-oro.mp4" poster="assets/techniques/academy-masterclass.jpg" muted loop playsinline preload="none"></video>
-                  <button type="button" class="video-sound media-card__play js-open-cinema" data-src="assets/brand-films/presentation-oro.mp4" data-title="Презентация новых тенденций в Москве (ORO)" data-sub="Закрытый показ коллекции Aldo Coppola">Со звуком</button>
-                  <div class="media-card__meta"><strong>Presentation ORO</strong><span>Презентация трендов в Москве</span></div>
-                </div>
+                <button type="button" class="media-card media-card--video js-open-cinema" data-cursor="Смотреть видео" data-src="assets/brand-films/presentation-oro.mp4" data-title="Презентация новых тенденций Aldo Coppola Fall Winter 2023-24 Ora" data-sub="Закрытый показ коллекции Aldo Coppola" aria-label="Смотреть видео — Презентация новых тенденций Aldo Coppola Fall Winter 2023-24 Ora">
+                  <video class="js-autovideo" src="assets/brand-films/presentation-oro.mp4" poster="assets/techniques/academy-masterclass.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+                  <span class="media-card__meta"><strong>Презентация новых тенденций Aldo Coppola Fall Winter 2023-24 Ora</strong><span>Презентация трендов в Москве</span></span>
+                </button>
                 <figure class="media-card media-card--img js-lightbox-img" data-src="assets/techniques/runway-backstage-collage.jpg" data-caption="Подиумы Giorgio Armani, YANA и работа за кулисами показов">
                   <img src="assets/techniques/runway-backstage-collage.jpg" alt="Подиумы Милана и Москвы" loading="lazy" />
                   <div class="media-card__meta"><strong>Милан &amp; Подиумы</strong><span>Giorgio Armani · Backstage</span></div>
@@ -1642,6 +1641,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=portrait-highlights" defer></script>
+  <script src="app.js?v=oro-card" defer></script>
 </body>
 </html>

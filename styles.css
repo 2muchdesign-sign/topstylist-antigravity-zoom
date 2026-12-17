@@ -1237,13 +1237,21 @@ a {
   object-fit: cover;
 }
 
-.media-card__play {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+.media-card--video {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.media-card--video:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: -3px;
 }
 
 .media-card__meta {
+  display: block;
   padding: 12px 14px;
 }
 

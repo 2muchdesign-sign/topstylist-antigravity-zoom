@@ -230,7 +230,7 @@
     var moved = false;
 
     rail.addEventListener('mousedown', function (e) {
-      if (e.target.closest('button:not(.work-card__open)')) return;
+      if (e.target.closest('button:not(.work-card__open, .media-card--video)')) return;
       isDown = true;
       moved = false;
       startX = e.pageX;
@@ -353,6 +353,8 @@
   document.querySelectorAll('.js-open-cinema').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
+      var rail = btn.closest('[data-gallery]');
+      if (e.detail !== 0 && rail && rail.dataset.suppressClick) return;
       openCinema(
         'video',
         btn.getAttribute('data-src'),
