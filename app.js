@@ -63,7 +63,7 @@
       vid.pause();
     }
     if (!vid.closest('.hero')) {
-      vid.preload = vid.closest('.highlight-card') && !reducedMotion.matches ? 'auto' : 'none';
+      vid.preload = 'none';
     }
   });
   var videoObs = new IntersectionObserver(function (entries) {
@@ -78,8 +78,18 @@
     });
   }, { threshold: 0.22 });
 
+  // Warm nearby highlight cards without fetching slides that are still offscreen.
+  var highlightPreload = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting || reducedMotion.matches) return;
+      entry.target.preload = 'auto';
+      highlightPreload.unobserve(entry.target);
+    });
+  }, { rootMargin: '260px 0px' });
+
   autoVideos.forEach(function (vid) {
     videoObs.observe(vid);
+    if (vid.closest('.highlight-card')) highlightPreload.observe(vid);
   });
 
   var awardVideo = document.querySelector('.js-award-video');

@@ -2313,7 +2313,8 @@ a {
   min-width: 0;
   display: block;
   width: min(74vw, 260px);
-  aspect-ratio: 9 / 16;
+  /* Keep the card width and use 70% of the original 9:16 height. */
+  aspect-ratio: 45 / 56;
   border: 0;
   border-radius: 12px;
   padding: 0;
