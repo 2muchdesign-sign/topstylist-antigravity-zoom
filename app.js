@@ -214,6 +214,7 @@
   var modalStage = document.getElementById('cinemaStage');
   var modalTitle = document.getElementById('cinemaTitle');
   var modalSub = document.getElementById('cinemaSub');
+  var modalCaption = modalTitle.parentElement;
   var closeBtn = document.getElementById('cinemaClose');
   var modalSound = document.getElementById('cinemaSound');
 
@@ -234,6 +235,7 @@
     autoVideos.forEach(function (video) { video.muted = true; });
     modalStage.innerHTML = '';
     modalSound.hidden = type !== 'video';
+    modalCaption.hidden = type === 'img' && worksRail && worksRail.contains(opener);
     if (type === 'video') {
       var v = document.createElement('video');
       v.src = src;
@@ -251,7 +253,8 @@
     } else {
       var img = document.createElement('img');
       img.src = src;
-      img.alt = sub || title || '';
+      var thumbnail = opener.querySelector('img');
+      img.alt = sub || (thumbnail && thumbnail.alt) || title || '';
       modalStage.appendChild(img);
     }
     if (modalTitle) modalTitle.textContent = title || '';
