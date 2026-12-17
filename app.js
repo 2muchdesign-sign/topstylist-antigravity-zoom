@@ -74,66 +74,79 @@
       vid.preload = 'none';
     }
   });
-  var pendingHighlights = new WeakMap();
-  var visibleHighlights = new WeakSet();
-
-  function loadHighlight(video) {
-    var pending = pendingHighlights.get(video);
-    if (pending) return pending;
-
-    var src = video.dataset.previewSrc;
-    pending = fetch(src, { priority: 'high' })
-      .then(function (response) {
-        if (!response.ok) throw new Error('Video preview unavailable');
-        return response.blob();
-      })
-      .then(function (blob) {
-        video.src = URL.createObjectURL(blob);
-      })
-      .catch(function () {
-        video.src = src;
-      });
-    pendingHighlights.set(video, pending);
-    return pending;
-  }
-
   var videoObs = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       var vid = entry.target;
       if (entry.isIntersecting && !reducedMotion.matches) {
-        if (vid.dataset.previewSrc) {
-          visibleHighlights.add(vid);
-          loadHighlight(vid).then(function () {
-            if (visibleHighlights.has(vid) && !reducedMotion.matches) {
-              vid.play().catch(function () {});
-            }
-          });
-        } else {
-          if (vid.preload === 'none') vid.preload = 'metadata';
-          vid.play().catch(function (error) {
-            if (vid === heroVideo && error.name === 'NotAllowedError') heroPlay.hidden = false;
-          });
-        }
-      } else {
-        visibleHighlights.delete(vid);
-        if (!vid.paused) vid.pause();
+        if (vid.preload === 'none') vid.preload = 'metadata';
+        vid.play().catch(function (error) {
+          if (vid === heroVideo && error.name === 'NotAllowedError') heroPlay.hidden = false;
+        });
+      } else if (!vid.paused) {
+        vid.pause();
       }
     });
   }, { threshold: 0.22 });
 
-  // Request the small loops early and let them buffer ahead of longer videos.
-  var highlightPreload = new IntersectionObserver(function (entries) {
+  autoVideos.forEach(function (vid) { videoObs.observe(vid); });
+
+  var motionPreviews = document.querySelectorAll('[data-motion-preview]');
+  var visiblePreviews = new Set();
+  var previewsUsingImages = new WeakSet();
+
+  function syncMotionPreview(video) {
+    var image = video.parentElement.querySelector('.motion-preview__fallback');
+    var visible = visiblePreviews.has(video) && !document.hidden && !reducedMotion.matches;
+    if (visible && !previewsUsingImages.has(video)) {
+      video.play().catch(function (error) {
+        if (error.name === 'NotAllowedError' || error.name === 'NotSupportedError') {
+          previewsUsingImages.add(video);
+          syncMotionPreview(video);
+        }
+      });
+      return;
+    }
+
+    if (!video.paused) video.pause();
+    if (visible && !image.hasAttribute('src')) image.src = image.dataset.src;
+    image.hidden = !visible || !image.naturalWidth;
+  }
+
+  var motionPreviewViewport = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) visiblePreviews.add(entry.target);
+      else visiblePreviews.delete(entry.target);
+      syncMotionPreview(entry.target);
+    });
+  }, { threshold: 0.15 });
+
+  var motionPreviewPreload = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting || reducedMotion.matches) return;
-      loadHighlight(entry.target);
-      highlightPreload.unobserve(entry.target);
+      entry.target.preload = 'auto';
+      motionPreviewPreload.unobserve(entry.target);
     });
   }, { rootMargin: '260px 0px' });
 
-  autoVideos.forEach(function (vid) {
-    videoObs.observe(vid);
-    if (vid.dataset.previewSrc) highlightPreload.observe(vid);
+  motionPreviews.forEach(function (video) {
+    video.parentElement.querySelector('.motion-preview__fallback').addEventListener('load', function () {
+      syncMotionPreview(video);
+    });
+    video.addEventListener('error', function () {
+      previewsUsingImages.add(video);
+      syncMotionPreview(video);
+    });
+    motionPreviewPreload.observe(video);
+    motionPreviewViewport.observe(video);
   });
+
+  function refreshMotionPreviews() {
+    visiblePreviews.forEach(syncMotionPreview);
+  }
+
+  document.addEventListener('visibilitychange', refreshMotionPreviews);
+  window.addEventListener('pageshow', refreshMotionPreviews);
+  reducedMotion.addEventListener('change', refreshMotionPreviews);
 
   var awardVideo = document.querySelector('.js-award-video');
   if (awardVideo) {
@@ -195,6 +208,15 @@
       counter.textContent = String(currentIdx).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
     }
   }
+
+  var highlightRail = document.getElementById('highlightGallery');
+  var highlightControls = document.querySelector('.highlight-strip__controls');
+  function syncHighlightControls() {
+    highlightControls.hidden = highlightRail.scrollWidth <= highlightRail.clientWidth + 1;
+    updateGalleryUI(highlightRail);
+  }
+  syncHighlightControls();
+  new ResizeObserver(syncHighlightControls).observe(highlightRail);
 
   document.querySelectorAll('[data-gallery]').forEach(function (rail) {
     updateGalleryUI(rail);
