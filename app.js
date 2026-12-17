@@ -63,7 +63,7 @@
       vid.pause();
     }
     if (!vid.closest('.hero')) {
-      vid.preload = 'none';
+      vid.preload = vid.closest('.highlight-card') && !reducedMotion.matches ? 'auto' : 'none';
     }
   });
   var videoObs = new IntersectionObserver(function (entries) {

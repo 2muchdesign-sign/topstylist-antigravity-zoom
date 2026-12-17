@@ -2324,10 +2324,11 @@ a {
   scroll-snap-align: start;
 }
 
-.highlight-card img {
+.highlight-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
 }
 
 .highlight-card__caption {
