@@ -431,8 +431,7 @@ a {
   grid-template-areas:
     "heading media"
     "copy media"
-    "actions media"
-    "stats media";
+    "actions media";
   column-gap: 48px;
   align-items: start;
 }
@@ -2282,9 +2281,10 @@ a {
 @media (max-width: 900px) {
   .hero__grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "heading" "actions" "media" "copy" "stats";
+    grid-template-areas: "heading" "actions" "media" "copy";
     padding-top: 18px;
   }
+  .hero__copy { margin-bottom: 0; }
   .hero__float-card { left: 10px; bottom: -18px; width: 146px; }
   .pillars-strip,
   .tracks-grid,
@@ -2354,29 +2354,6 @@ a {
 }
 
 /* Mobile composition for the combined editorial landing page. */
-.hero__stats {
-  grid-area: stats;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--border);
-  padding-top: 17px;
-  gap: 18px 14px;
-}
-
-.hero__stat strong {
-  display: block;
-  color: var(--red);
-  font: 800 29px/1.05 var(--font-display);
-}
-
-.hero__stat span {
-  display: block;
-  margin-top: 4px;
-  color: var(--ink-muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
-
 .highlight-strip {
   background: var(--white);
   padding-block: 34px;
@@ -2751,7 +2728,6 @@ a {
     white-space: nowrap;
   }
 
-  .hero__stats,
   .facts-grid,
   .academy-pillars {
     grid-template-columns: repeat(4, minmax(0, 1fr));
