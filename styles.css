@@ -428,8 +428,17 @@ a {
   padding: 36px 0 54px;
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
-  gap: 48px;
-  align-items: center;
+  grid-template-areas:
+    "heading media"
+    "copy media"
+    "actions media"
+    "stats media";
+  column-gap: 48px;
+  align-items: start;
+}
+
+.hero__content {
+  grid-area: heading;
 }
 
 .hero__title {
@@ -447,16 +456,67 @@ a {
   display: none;
 }
 
+.hero__copy {
+  grid-area: copy;
+  display: grid;
+  gap: 13px;
+  max-width: 610px;
+  margin-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.hero__copy p {
+  margin: 0;
+}
+
 .hero__lead {
+  color: var(--ink);
   font-size: 17px;
   font-weight: 500;
-  line-height: 1.55;
+}
+
+.hero__locations,
+.hero__growth {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.hero__locations-link {
+  display: inline-block;
+  padding-block: 2px;
   color: var(--ink);
-  max-width: 610px;
-  margin: 0 0 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--red);
+}
+
+.hero__locations-link:hover {
+  color: var(--nav-red);
+}
+
+.hero__growth-list {
+  margin: 7px 0 0;
+  padding-inline-start: 1.25em;
+}
+
+.hero__growth-list li + li {
+  margin-top: 4px;
+}
+
+.hero__growth-list li::marker {
+  color: var(--red);
+}
+
+.hero__copy .hero__team {
+  margin-top: 9px;
+  color: var(--ink-muted);
+  font-style: italic;
 }
 
 .hero__cta {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -464,6 +524,8 @@ a {
 }
 
 .hero__stage {
+  grid-area: media;
+  align-self: center;
   position: relative;
   padding: 14px 18px 26px 0;
 }
@@ -2218,7 +2280,11 @@ a {
 }
 
 @media (max-width: 900px) {
-  .hero__grid { grid-template-columns: 1fr; padding-top: 18px; }
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "actions" "media" "copy" "stats";
+    padding-top: 18px;
+  }
   .hero__float-card { left: 10px; bottom: -18px; width: 146px; }
   .pillars-strip,
   .tracks-grid,
@@ -2233,8 +2299,6 @@ a {
 }
 
 @media (max-width: 600px) {
-  .hero__grid { gap: 30px; }
-  .hero__lead { font-size: 15px; }
   .hero__cta { gap: 8px; margin-bottom: 20px; }
   .hero__cta .btn { padding-inline: 13px; font-size: 12px; }
   .press-list,
@@ -2290,14 +2354,8 @@ a {
 }
 
 /* Mobile composition for the combined editorial landing page. */
-.hero__subcopy {
-  max-width: 60ch;
-  margin: 0 0 24px;
-  color: var(--ink-muted);
-  font-size: 15px;
-}
-
 .hero__stats {
+  grid-area: stats;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top: 1px solid var(--border);
@@ -2702,20 +2760,7 @@ a {
 
 @media (max-width: 600px) {
   .hero__grid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
     padding-bottom: 26px;
-  }
-
-  .hero__content {
-    display: contents;
-  }
-
-  .hero__grid .eyebrow,
-  .hero__title {
-    order: 0;
   }
 
   .hero__title {
@@ -2725,12 +2770,10 @@ a {
   }
 
   .hero__cta {
-    order: 1;
     margin-bottom: 16px;
   }
 
   .hero__stage {
-    order: 2;
     margin-bottom: 22px;
     padding: 8px 0 12px;
   }
@@ -2755,15 +2798,6 @@ a {
   .hero__float-caption span {
     letter-spacing: 0.02em;
     font-size: 11px;
-  }
-
-  .hero__lead,
-  .hero__subcopy {
-    order: 3;
-  }
-
-  .hero__stats {
-    order: 4;
   }
 
   #masters .gallery-block__head,
