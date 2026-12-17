@@ -2258,7 +2258,8 @@ a {
   }
 
   .apply-form input,
-  .apply-form select {
+  .apply-form select,
+  .apply-form textarea {
     min-width: 0;
     font-size: 16px;
   }
