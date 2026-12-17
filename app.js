@@ -147,7 +147,7 @@
     var moved = false;
 
     rail.addEventListener('mousedown', function (e) {
-      if (e.target.closest('button')) return;
+      if (e.target.closest('button:not(.work-card__open)')) return;
       isDown = true;
       moved = false;
       startX = e.pageX;
@@ -186,12 +186,36 @@
     });
   });
 
+  // Start loading portfolio thumbnails before they enter the horizontal viewport.
+  var worksRail = document.getElementById('worksGallery');
+  if (worksRail) {
+    var workImageObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.loading = 'eager';
+        workImageObserver.unobserve(entry.target);
+      });
+    }, { root: worksRail, rootMargin: '0px 100%' });
+    worksRail.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+      workImageObserver.observe(img);
+    });
+  }
+
   // 7. Cinema & Photo Lightbox Modal
   var modal = document.getElementById('cinemaModal');
   var modalStage = document.getElementById('cinemaStage');
   var modalTitle = document.getElementById('cinemaTitle');
   var modalSub = document.getElementById('cinemaSub');
   var closeBtn = document.getElementById('cinemaClose');
+  var modalSound = document.getElementById('cinemaSound');
+
+  modalSound.addEventListener('click', function () {
+    var video = modalStage.querySelector('video');
+    if (!video) return;
+    var enableSound = video.muted || video.volume === 0;
+    if (enableSound && video.volume === 0) video.volume = 1;
+    video.muted = !enableSound;
+  });
   var backdrop = document.getElementById('cinemaBackdrop');
   var cinemaOpener;
 
@@ -201,6 +225,7 @@
     // Keep background videos muted while the modal plays.
     autoVideos.forEach(function (video) { video.muted = true; });
     modalStage.innerHTML = '';
+    modalSound.hidden = type !== 'video';
     if (type === 'video') {
       var v = document.createElement('video');
       v.src = src;
@@ -208,6 +233,11 @@
       v.autoplay = true;
       v.playsInline = true;
       v.tabIndex = 0;
+      function updateModalSound() {
+        modalSound.setAttribute('aria-pressed', String(!v.muted && v.volume > 0));
+      }
+      v.addEventListener('volumechange', updateModalSound);
+      updateModalSound();
       if (poster) v.poster = poster;
       modalStage.appendChild(v);
     } else {
@@ -275,7 +305,7 @@
     if (e.key === 'Escape') {
       closeCinema();
     } else if (e.key === 'Tab') {
-      var focusable = modal.querySelectorAll('button, video[controls]');
+      var focusable = modal.querySelectorAll('button:not([hidden]), video[controls]');
       var first = focusable[0];
       var last = focusable[focusable.length - 1];
       var edge = e.shiftKey ? first : last;
@@ -303,6 +333,32 @@
     });
   });
 
+  // Update the income estimate whenever either slider changes.
+  var workdaysRange = document.getElementById('workdaysRange');
+  var dailyPayRange = document.getElementById('dailyPayRange');
+  var workdaysValue = document.getElementById('workdaysValue');
+  var dailyPayValue = document.getElementById('dailyPayValue');
+  var monthlyIncome = document.getElementById('monthlyIncome');
+  var rubles = new Intl.NumberFormat('ru-RU', {
+    style: 'currency',
+    currency: 'RUB',
+    maximumFractionDigits: 0
+  });
+
+  function updateIncome() {
+    var workdays = workdaysRange.valueAsNumber;
+    var dailyPay = dailyPayRange.valueAsNumber;
+    workdaysValue.textContent = workdays;
+    dailyPayValue.textContent = rubles.format(dailyPay);
+    dailyPayRange.setAttribute('aria-valuetext', dailyPayValue.textContent);
+    monthlyIncome.value = rubles.format(workdays * dailyPay);
+  }
+
+  workdaysRange.addEventListener('input', updateIncome);
+  dailyPayRange.addEventListener('input', updateIncome);
+  updateIncome();
+  window.addEventListener('pageshow', updateIncome);
+
   // Prepare an email draft locally so the applicant controls sending.
   var applyForm = document.getElementById('applyForm');
   applyForm.addEventListener('submit', function (event) {
@@ -311,10 +367,11 @@
     var body = [
       ['Имя', 'name'],
       ['Телефон или Telegram', 'contact'],
-      ['Специализация', 'role'],
-      ['Желаемый центр красоты', 'salon'],
-      ['Ссылки на резюме, портфолио и соцсети', 'note']
-    ].map(function (field) {
+      ['Интересующая роль', 'role'],
+      ['Желаемый центр красоты', 'salon']
+    ].filter(function (field) {
+      return values.get(field[1]).trim();
+    }).map(function (field) {
       return field[0] + ': ' + values.get(field[1]).trim();
     }).join('\r\n');
 

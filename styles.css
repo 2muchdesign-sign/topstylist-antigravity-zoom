@@ -463,56 +463,28 @@ a {
   margin-bottom: 24px;
 }
 
-.hero-proof h2 {
-  margin: 0 0 10px;
-  font: 800 24px/1.05 var(--font-display);
-  text-transform: uppercase;
-}
-
-.hero-proof__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.hero-proof__item {
+.hero__links {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding-bottom: 9px;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
-.hero-proof__item img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: center 36%;
+.hero__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
-.hero-proof__item strong,
-.hero-proof__item span {
-  padding-inline: 8px;
-}
-
-.hero-proof__item strong {
-  margin-top: 6px;
-  font: 800 18px/1.08 var(--font-display);
-}
-
-.hero-proof__item span {
-  margin-top: 3px;
-  font-size: 11px;
-  line-height: 1.25;
-  color: var(--ink-muted);
-}
-
-.hero-proof__item:hover,
-.hero-proof__item:focus-visible {
-  border-color: var(--red);
+.hero__links a:hover,
+.hero__links a:focus-visible {
+  color: var(--red);
 }
 
 .hero__stage {
@@ -1825,16 +1797,7 @@ a {
   border-color: var(--bg-dark);
 }
 
-.track-card__kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--red);
-  display: block;
-  margin-bottom: 10px;
-}
-
-.track-card h3 {
+.track-card h4 {
   font-family: var(--font-display);
   font-size: 32px;
   text-transform: uppercase;
@@ -1850,6 +1813,97 @@ a {
 
 .track-card--dark p {
   color: rgba(255, 255, 255, 0.78);
+}
+
+.career-paths-title {
+  margin-bottom: 16px;
+}
+
+.track-card a {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 32px;
+}
+
+.conditions-details {
+  border-top: 1px solid var(--border);
+}
+
+.conditions-details details {
+  border-bottom: 1px solid var(--border);
+}
+
+.conditions-details summary {
+  padding: 14px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.conditions-details details p {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+}
+
+.conditions-details > .btn {
+  margin-top: 22px;
+}
+
+.income-calculator {
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.income-calculator p {
+  margin: 10px 0 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.income-calculator__control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.income-calculator__control strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.income-calculator input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  accent-color: var(--red);
+}
+
+.income-calculator__result {
+  display: grid;
+  border-top: 1px solid var(--border);
+  margin-top: 18px;
+  padding-top: 16px;
+  font-size: 14px;
+}
+
+.income-calculator output {
+  color: var(--red);
+  font: 800 clamp(36px, 5vw, 60px)/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
 }
 
 /* =========================================================
@@ -1882,6 +1936,15 @@ a {
 .apply-box__left p {
   color: rgba(255, 255, 255, 0.78);
   margin: 0 0 28px;
+}
+
+.apply-box__email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
 }
 
 .apply-form {
@@ -2005,6 +2068,7 @@ a {
   z-index: 1600;
   display: none;
   place-items: center;
+  grid-template-columns: minmax(0, 1fr);
   padding: 24px;
 }
 
@@ -2022,7 +2086,7 @@ a {
 .cinema-modal__dialog {
   position: relative;
   z-index: 2;
-  width: min(1100px, 94vw);
+  width: min(1100px, 100%);
   max-height: 92vh;
   display: flex;
   flex-direction: column;
@@ -2082,6 +2146,66 @@ a {
 .cinema-modal__caption span {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.72);
+}
+
+.svg-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.video-sound:has(.sound-icon) {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.video-sound:has(.sound-icon)::before {
+  content: none;
+}
+
+.video-sound[hidden] {
+  display: none;
+}
+
+.sound-icon {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[aria-pressed="false"] .sound-icon__waves,
+[aria-pressed="true"] .sound-icon__slash {
+  display: none;
+}
+
+.cinema-modal__sound {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  color: var(--white);
+}
+
+.work-card__open {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: var(--bg-alabaster);
+  cursor: zoom-in;
+}
+
+.work-card__open:focus-visible {
+  position: relative;
+  outline: 2px solid var(--red);
+  outline-offset: -2px;
 }
 
 /* =========================================================
@@ -2158,6 +2282,7 @@ a {
   .hero__float-card { left: 10px; bottom: -18px; width: 146px; }
   .pillars-strip,
   .tracks-grid,
+  .conditions-grid,
   .fashion-houses {
     grid-template-columns: 1fr;
   }
@@ -2172,12 +2297,11 @@ a {
   .hero__lead { font-size: 15px; }
   .hero__cta { gap: 8px; margin-bottom: 20px; }
   .hero__cta .btn { padding-inline: 13px; font-size: 12px; }
-  .hero-proof__item strong { font-size: 16px; }
-  .hero-proof__item span { font-size: 10.5px; }
   .press-list,
   .salon-cards,
   .academy-mentor { grid-template-columns: minmax(0, 1fr); }
   .academy-mentor { gap: 14px; }
+  .cinema-modal { padding-inline: 12px; }
   .cinema-modal__stage video,
   .cinema-modal__stage img { max-height: 68dvh; }
 
@@ -2208,4 +2332,18 @@ a {
   .milan-subrail .gallery-block__head { gap: 12px; }
   .milan-subrail .gal-btn { width: 44px; height: 44px; }
   .milan-subrail .media-card { width: min(270px, 85%); }
+}
+
+@media (max-width: 600px) {
+  .apply-box,
+  .apply-form {
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .apply-form input,
+  .apply-form select {
+    min-width: 0;
+    font-size: 16px;
+  }
 }
