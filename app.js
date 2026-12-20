@@ -218,6 +218,21 @@
   syncHighlightControls();
   new ResizeObserver(syncHighlightControls).observe(highlightRail);
 
+  var directorsRail = document.getElementById('directorsGallery');
+  var directors = Array.from(directorsRail.children);
+  var firstDirector = Math.floor(Math.random() * directors.length);
+  try {
+    var previousDirector = Number(window.sessionStorage.getItem('firstDirector') ?? -1);
+    if (previousDirector >= 0 && previousDirector < directors.length) {
+      firstDirector = Math.floor(Math.random() * (directors.length - 1));
+      if (firstDirector >= previousDirector) firstDirector += 1;
+    }
+    window.sessionStorage.setItem('firstDirector', String(firstDirector));
+  } catch (error) {
+    // Randomize the order even when browser storage is unavailable.
+  }
+  directorsRail.append(...directors.slice(0, firstDirector));
+
   document.querySelectorAll('[data-gallery]').forEach(function (rail) {
     updateGalleryUI(rail);
     rail.addEventListener('scroll', function () { updateGalleryUI(rail); }, { passive: true });
@@ -264,8 +279,8 @@
       if (!rail) return;
       var step = rail.classList.contains('salon-card__photos')
         ? rail.clientWidth
-        : Math.max(300, Math.round(rail.clientWidth * 0.72));
-      rail.scrollBy({ left: dir * step, behavior: 'smooth' });
+        : Math.min(rail.clientWidth, Math.max(300, Math.round(rail.clientWidth * 0.72)));
+      rail.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
   });
 
@@ -623,26 +638,4 @@
       burgerBtn.focus();
     }
   });
-
-  // 13. Custom Editorial Cursor
-  var cursor = document.getElementById('customCursor');
-  var cursorLabel = document.getElementById('cursorLabel');
-  if (cursor && window.matchMedia('(pointer: fine)').matches) {
-    window.addEventListener('mousemove', function (e) {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-      cursor.classList.add('is-visible');
-      var target = e.target.closest('[data-cursor]');
-      if (target) {
-        cursor.classList.add('is-badge');
-        cursorLabel.textContent = target.getAttribute('data-cursor');
-      } else {
-        cursor.classList.remove('is-badge');
-        cursorLabel.textContent = '';
-      }
-    });
-    document.addEventListener('mouseleave', function () {
-      cursor.classList.remove('is-visible');
-    });
-  }
 })();

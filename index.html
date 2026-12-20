@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Sofia+Sans+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=academy-previews" />
+  <link rel="stylesheet" href="styles.css?v=editorial-update" />
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" focusable="false">
@@ -18,11 +18,6 @@
   </svg>
   <!-- Scroll Progress Hairline -->
   <div class="scroll-progress" id="scrollProgress"></div>
-
-  <!-- Custom Editorial Cursor (desktop) -->
-  <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <span class="custom-cursor__label" id="cursorLabel"></span>
-  </div>
 
   <!-- Entrance Curtain -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -70,9 +65,6 @@
           <a href="#conditions" class="btn btn--red btn--lg">
             <span>Доход и график</span>
           </a>
-          <a href="#brand-films" class="btn btn--outline btn--lg">
-            <span>О бренде</span>
-          </a>
         </div>
 
         <div class="hero__stage">
@@ -91,7 +83,7 @@
               preload="metadata"
             ></video>
             <div class="hero__frame-overlay">
-              <a href="#pressGallery" class="badge badge--red hero__campaign-link">Press Campaign 2026</a>
+              <a href="#pressGallery" class="badge badge--red hero__campaign-link">Рекламная кампания 2026</a>
               <button type="button" class="hero__play" aria-label="Воспроизвести видео кампании" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>
               </button>
@@ -178,20 +170,11 @@
 
         <div class="cinema-grid">
           <!-- About Brand in Italy -->
-          <article class="cinema-card reveal-up" data-cursor="PLAY">
-            <div class="cinema-card__media">
-              <video
-                class="js-autovideo"
-                src="assets/brand-films/about-italy.mp4"
-                poster="assets/techniques/iconic-campaigns-collage.jpg"
-                muted loop playsinline preload="none"
-              ></video>
-              <div class="cinema-card__controls">
-                <button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button>
-                <button type="button" class="cinema-open js-open-cinema" data-src="assets/brand-films/about-italy.mp4" data-title="About Brand: Aldo Coppola Italy" data-sub="Сердце мировой моды — Милан, с 1965 года">⛶ Кинорежим</button>
-              </div>
-              <span class="cinema-card__badge">01</span>
-            </div>
+          <article class="cinema-card reveal-up">
+            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="assets/brand-films/about-italy.mp4" data-title="About Brand: Aldo Coppola Italy" data-sub="Сердце мировой моды — Милан, с 1965 года" aria-label="Смотреть видео — About Brand: Aldo Coppola Italy">
+              <video data-motion-preview src="assets/brand-films/previews/about-italy.mp4" poster="assets/brand-films/previews/about-italy-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/brand-films/previews/about-italy-motion.webp" alt="" width="256" height="144" hidden />
+            </button>
             <div class="cinema-card__body">
               <div class="cinema-card__kicker">ABOUT BRAND IN ITALY · С 1965</div>
               <h3>Истоки в Милане</h3>
@@ -200,20 +183,11 @@
           </article>
 
           <!-- About Brand in Russia -->
-          <article class="cinema-card reveal-up" data-cursor="PLAY">
-            <div class="cinema-card__media">
-              <video
-                class="js-autovideo"
-                src="assets/brand-films/about-russia.mp4"
-                poster="assets/techniques/salons-interiors-collage.jpg"
-                muted loop playsinline preload="none"
-              ></video>
-              <div class="cinema-card__controls">
-                <button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button>
-                <button type="button" class="cinema-open js-open-cinema" data-src="assets/brand-films/about-russia.mp4" data-title="About Brand: Aldo Coppola Russia" data-sub="30 лет лидерства в России с 1996 года">⛶ Кинорежим</button>
-              </div>
-              <span class="cinema-card__badge">02</span>
-            </div>
+          <article class="cinema-card reveal-up">
+            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="assets/brand-films/about-russia.mp4" data-title="About Brand: Aldo Coppola Russia" data-sub="30 лет лидерства в России с 1996 года" aria-label="Смотреть видео — About Brand: Aldo Coppola Russia">
+              <video data-motion-preview src="assets/brand-films/previews/about-russia.mp4" poster="assets/brand-films/previews/about-russia-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/brand-films/previews/about-russia-motion.webp" alt="" width="256" height="144" hidden />
+            </button>
             <div class="cinema-card__body">
               <div class="cinema-card__kicker">ABOUT BRAND IN RUSSIA · С 1996</div>
               <h3>30 лет лидерства в России</h3>
@@ -305,7 +279,7 @@
 
         <div class="facts-grid">
           <div class="fact-card reveal-up">
-            <div class="fact-card__num" data-count="1965">1965</div>
+            <div class="fact-card__num">60+ лет</div>
             <div class="fact-card__label">Мировая история стиля из Милана</div>
             <p>Основана итальянская Академия Aldo Coppola — колыбель революционных техник стрижки и окрашивания, по которым работает весь мир.</p>
           </div>
@@ -352,42 +326,38 @@
         <div class="milan-split">
           <div class="milan-split__text reveal-up">
             <div class="eyebrow eyebrow--light"><span class="dot-white"></span>КЛЮЧЕВОЙ ПРОЕКТ</div>
-            <h2 class="milan-split__title milan-split__title--long">СОЗДАЕМ И ВНЕДРЯЕМ ТРЕНДЫ<br />
-              С&nbsp;ПОДИУМОВ В&nbsp;САЛОНЫ</h2>
+            <h2 class="milan-split__title milan-split__title--long">С&nbsp;подиумов в&nbsp;салоны</h2>
             <p class="milan-split__lead">
               Дважды в год творческая команда Aldo Coppola представляет на подиумах Милана главные тренды сезона — от архитектуры стрижки до тончайших нюансов цвета.
-            </p>
-            <p class="milan-split__copy">
-              В фильме <strong>From Milano to Moscow</strong> мы показываем живой маршрут высокой моды: как тенденции рождаются на кэтвокс Милана и Worldwide, передаются через стажировки и закрытые презентации нашей команде и воплощаются в московских креслах — соединяя подиумный стиль с безупречным российским сервисом.
             </p>
 
             <div class="pipeline-steps">
               <div class="pipeline-step">
                 <span>01</span>
                 <div>
-                  <strong>Подиумы Милана &amp; Live-Show</strong>
-                  <p>Арт-стилисты сети участвуют в создании образов бок о бок с итальянскими коллегами.</p>
+                  <strong>Милан: премьера коллекции</strong>
+                  <p>Дважды в год в Милане собираются стилисты со всего мира, чтобы увидеть новую коллекцию Aldo Coppola. На сцене Teatro Manzoni арт-директор раскрывает её концепцию и показывает новые стрижки, окрашивания и укладки.</p>
                 </div>
               </div>
               <div class="pipeline-step">
                 <span>02</span>
                 <div>
-                  <strong>Передача трендов в Москву</strong>
-                  <p>Презентации новых коллекций (Oro и сезонные шоу) и открытый обмен техниками внутри команды.</p>
+                  <strong>Академия в Милане: от показа к практике</strong>
+                  <p>После шоу арт-директора московской команды разбирают коллекцию в Академии Aldo Coppola: знакомятся с продуктами и инструментами, а затем сами отрабатывают техники стрижек и окрашиваний, увиденные на сцене.</p>
                 </div>
               </div>
               <div class="pipeline-step">
                 <span>03</span>
                 <div>
-                  <strong>Безупречный сервис у кресла</strong>
-                  <p>Адаптация самых актуальных луков с показов под индивидуальность каждого клиента в Москве.</p>
+                  <strong>Москва: от коллекции к образу клиента</strong>
+                  <p>В московской Академии арт-директора передают техники коллегам. Вместе они отрабатывают приёмы и адаптируют их для работы в центрах красоты: не копируют подиумный образ, а подбирают форму, цвет и укладку под конкретного клиента.</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="milan-split__stage reveal-up">
-            <div class="milan-video-box" data-cursor="PLAY">
+            <div class="milan-video-box">
               <video
                 data-motion-preview
                 src="assets/brand-films/from-milan-to-moscow-preview.mp4"
@@ -401,34 +371,9 @@
               <div class="milan-stamp">MILANO ➔ MOSCOW</div>
             </div>
 
-            <!-- Horizontal Companion Rail -->
-            <div class="milan-subrail">
-              <div class="gallery-block__head gallery-block__head--compact">
-                <span class="gallery-kicker gallery-kicker--light">ПРЕЗЕНТАЦИЯ ТЕНДЕНЦИЙ В МОСКВЕ И АРХИВ ШОУ →</span>
-                <div class="gallery-controls">
-                  <button type="button" class="gal-btn" data-prev="milanGallery" aria-label="Назад">←</button>
-                  <button type="button" class="gal-btn" data-next="milanGallery" aria-label="Вперёд">→</button>
-                </div>
-              </div>
-              <div class="h-rail h-rail--compact" id="milanGallery" data-gallery data-cursor="DRAG">
-                <button type="button" class="media-card media-card--video js-open-cinema" data-cursor="Смотреть видео" data-src="assets/brand-films/presentation-oro.mp4" data-title="Презентация новых тенденций Aldo Coppola Fall Winter 2023-24 Ora" data-sub="Закрытый показ коллекции Aldo Coppola" aria-label="Смотреть видео — Презентация новых тенденций Aldo Coppola Fall Winter 2023-24 Ora">
-                  <video class="js-autovideo" src="assets/brand-films/presentation-oro.mp4" poster="assets/techniques/academy-masterclass.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-                  <span class="media-card__meta"><strong>Презентация новых тенденций Aldo Coppola Fall Winter 2023-24 Ora</strong><span>Презентация трендов в Москве</span></span>
-                </button>
-                <figure class="media-card media-card--img js-lightbox-img" data-src="assets/techniques/runway-backstage-collage.jpg" data-caption="Подиумы Giorgio Armani, YANA и работа за кулисами показов">
-                  <img src="assets/techniques/runway-backstage-collage.jpg" alt="Подиумы Милана и Москвы" loading="lazy" />
-                  <div class="media-card__meta"><strong>Милан &amp; Подиумы</strong><span>Giorgio Armani · Backstage</span></div>
-                </figure>
-                <figure class="media-card media-card--img js-lightbox-img" data-src="assets/techniques/iconic-campaigns-collage.jpg" data-caption="Культовые кампейны Aldo Coppola с великими фотографами мира">
-                  <img src="assets/techniques/iconic-campaigns-collage.jpg" alt="Кампейны Aldo Coppola" loading="lazy" />
-                  <div class="media-card__meta"><strong>Кампейны</strong><span>В объективе легенд фотографии</span></div>
-                </figure>
-                <figure class="media-card media-card--img js-lightbox-img" data-src="assets/techniques/academy-masterclass.jpg" data-caption="Живая передача техник и отработка форм на сцене">
-                  <img src="assets/techniques/academy-masterclass.jpg" alt="Живой мастер-класс" loading="lazy" />
-                  <div class="media-card__meta"><strong>Live-Show</strong><span>Сценическое мастерство</span></div>
-                </figure>
-              </div>
-            </div>
+            <p class="milan-split__copy">
+              В фильме <strong>From Milano to Moscow</strong> мы показываем живой маршрут высокой моды: как тенденции рождаются на кэтвокс Милана и Worldwide, передаются через стажировки и закрытые презентации нашей команде и воплощаются в московских креслах — соединяя подиумный стиль с безупречным российским сервисом.
+            </p>
           </div>
         </div>
       </div>
@@ -454,48 +399,40 @@
             </div>
           </div>
 
-          <div class="h-rail" id="academyGallery" data-gallery data-cursor="Листайте">
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/enrico.mp4" data-title="Тренинг Энрико Фиккара" data-sub="Арт-директор и преподаватель Aldo Coppola Italy" aria-label="Смотреть видео — Энрико Фиккара">
+          <div class="h-rail" id="academyGallery" data-gallery>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/enrico.mp4" data-title="Тренинг Энрико Фиккара" data-sub="Арт-директор и преподаватель Aldo Coppola Italy" aria-label="Смотреть видео — Энрико Фиккара">
               <video data-motion-preview src="assets/academy/previews/enrico.mp4" poster="assets/academy/previews/enrico-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/enrico-motion.webp" alt="" width="144" height="256" hidden />
-              <span class="reel-card__top"><span class="badge badge--red">ИТАЛИЯ</span></span>
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Энрико Фиккара</strong>
                 <span class="reel-card__description">Стилист, арт-директор и преподаватель Академии Aldo Coppola Italy</span>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/kochegov.mp4" data-title="Тренинг Константина Кочегова" data-sub="Бэкстейдж-эксперт модных показов и глянца" aria-label="Смотреть видео — Константин Кочегов">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/kochegov.mp4" data-title="Тренинг Константина Кочегова" data-sub="Бэкстейдж-эксперт модных показов и глянца" aria-label="Смотреть видео — Константин Кочегов">
               <video data-motion-preview src="assets/academy/previews/kochegov.mp4" poster="assets/academy/previews/kochegov-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/kochegov-motion.webp" alt="" width="144" height="256" hidden />
-              <span class="reel-card__top"><span class="badge badge--red">ЗА КУЛИСАМИ</span></span>
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Константин Кочегов</strong>
                 <span class="reel-card__description">Эксперт по волосам для модных показов, глянца и знаменитостей</span>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/pyak.mp4" data-title="Тренинг Виолы Пяк" data-sub="Селебрити-укладки и причёски" aria-label="Смотреть видео — Виола Пяк">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/pyak.mp4" data-title="Тренинг Виолы Пяк" data-sub="Селебрити-укладки и причёски" aria-label="Смотреть видео — Виола Пяк">
               <video data-motion-preview src="assets/academy/previews/pyak.mp4" poster="assets/academy/previews/pyak-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/pyak-motion.webp" alt="" width="144" height="256" hidden />
-              <span class="reel-card__top"><span class="badge badge--red">УКЛАДКИ</span></span>
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Виола Пяк</strong>
                 <span class="reel-card__description">Топ-стилист, селебрити-стилист, преподаватель укладок и причёсок</span>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/makeup.mp4" data-title="Тренинг по макияжу в Академии" data-sub="Академия Aldo Coppola в России" aria-label="Смотреть видео — Макияж и цельный образ">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/makeup.mp4" data-title="Тренинг по макияжу в Академии" data-sub="Академия Aldo Coppola в России" aria-label="Смотреть видео — Макияж и цельный образ">
               <video data-motion-preview src="assets/academy/previews/makeup.mp4" poster="assets/academy/previews/makeup-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/makeup-motion.webp" alt="" width="144" height="256" hidden />
-              <span class="reel-card__top"><span class="badge badge--red">МАКИЯЖ</span></span>
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Макияж и цельный образ</strong>
                 <span class="reel-card__description">Комплексная работа команды над целостным подиумным образом</span>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
@@ -510,106 +447,104 @@
               <p class="gallery-desc">Команда показывает, как выполнять стрижки, окрашивания и укладки из новых коллекций. В роликах видны приёмы работы и готовые образы.</p>
             </div>
             <div class="gallery-controls">
-              <span class="gallery-counter" data-counter-for="academyTrendsGallery">01 / 11</span>
+              <span class="gallery-counter" data-counter-for="academyTrendsGallery">01 / 10</span>
               <button type="button" class="gal-btn" data-prev="academyTrendsGallery" aria-label="Назад">←</button>
               <button type="button" class="gal-btn gal-btn--red" data-next="academyTrendsGallery" aria-label="Вперёд">→</button>
             </div>
           </div>
 
-          <div class="h-rail" id="academyTrendsGallery" data-gallery data-cursor="Листайте">
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-01.mp4" data-title="Отработка тенденций · 01" aria-label="Смотреть видео — Отработка тенденций · 01">
+          <div class="h-rail" id="academyTrendsGallery" data-gallery>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/ac-trends-01.mp4" data-title="Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27" aria-label="Смотреть видео — Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27">
               <video data-motion-preview src="assets/academy/previews/ac-trends-01.mp4" poster="assets/academy/previews/ac-trends-01-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-01-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
-                <strong class="reel-card__title">Отработка тенденций · 01</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+                <strong class="reel-card__title">Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27</strong>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-02.mp4" data-title="Отработка тенденций · 02" aria-label="Смотреть видео — Отработка тенденций · 02">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/ac-trends-02.mp4" data-title="Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27" aria-label="Смотреть видео — Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27">
               <video data-motion-preview src="assets/academy/previews/ac-trends-02.mp4" poster="assets/academy/previews/ac-trends-02-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-02-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
-                <strong class="reel-card__title">Отработка тенденций · 02</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+                <strong class="reel-card__title">Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27</strong>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-03.mp4" data-title="Отработка тенденций · 03" aria-label="Смотреть видео — Отработка тенденций · 03">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/ac-trends-03.mp4" data-title="Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27" aria-label="Смотреть видео — Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27">
               <video data-motion-preview src="assets/academy/previews/ac-trends-03.mp4" poster="assets/academy/previews/ac-trends-03-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-03-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
-                <strong class="reel-card__title">Отработка тенденций · 03</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+                <strong class="reel-card__title">Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27</strong>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/ac-trends-04.mp4" data-title="Отработка тенденций · 04" aria-label="Смотреть видео — Отработка тенденций · 04">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/ac-trends-04.mp4" data-title="Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27" aria-label="Смотреть видео — Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27">
               <video data-motion-preview src="assets/academy/previews/ac-trends-04.mp4" poster="assets/academy/previews/ac-trends-04-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/ac-trends-04-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
-                <strong class="reel-card__title">Отработка тенденций · 04</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
+                <strong class="reel-card__title">Коллекция Chill Couture · Милан, Teatro Manzoni F/W 2026/27</strong>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/cut-color.mp4" data-title="Стрижка и окрашивание" aria-label="Смотреть видео — Стрижка и окрашивание">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/cut-color.mp4" data-title="Стрижка и окрашивание" aria-label="Смотреть видео — Стрижка и окрашивание">
               <video data-motion-preview src="assets/academy/previews/cut-color.mp4" poster="assets/academy/previews/cut-color-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/cut-color-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Стрижка и окрашивание</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/barvikha-cut-color.mp4" data-title="Стрижка и окрашивание" data-sub="Aldo Coppola Барвиха" aria-label="Смотреть видео — Стрижка и окрашивание, Aldo Coppola Барвиха">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/barvikha-cut-color.mp4" data-title="Стрижка и окрашивание" data-sub="Aldo Coppola Барвиха" aria-label="Смотреть видео — Стрижка и окрашивание, Aldo Coppola Барвиха">
               <video data-motion-preview src="assets/academy/previews/barvikha-cut-color.mp4" poster="assets/academy/previews/barvikha-cut-color-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/barvikha-cut-color-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Стрижка и окрашивание</strong>
                 <span class="reel-card__description">Aldo Coppola Барвиха</span>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/vremena-goda.mp4" data-title="Времена Года" aria-label="Смотреть видео — Времена Года">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/vremena-goda.mp4" data-title="Времена Года" aria-label="Смотреть видео — Времена Года">
               <video data-motion-preview src="assets/academy/previews/vremena-goda.mp4" poster="assets/academy/previews/vremena-goda-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/vremena-goda-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Времена Года</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-cursor="Смотреть видео" data-src="assets/academy/trends/barvikha.mp4" data-title="Барвиха" aria-label="Смотреть видео — Барвиха">
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/barvikha.mp4" data-title="Барвиха" aria-label="Смотреть видео — Барвиха">
               <video data-motion-preview src="assets/academy/previews/barvikha.mp4" poster="assets/academy/previews/barvikha-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/academy/previews/barvikha-motion.webp" alt="" width="144" height="256" hidden />
               <span class="reel-card__bottom">
                 <strong class="reel-card__title">Барвиха</strong>
-                <span class="reel-card__btn" aria-hidden="true">▶ Смотреть видео</span>
               </span>
             </button>
 
-            <figure class="photo-card js-lightbox-img" data-src="assets/academy/photos/trends_01.jpg" data-caption="Отработка новых тенденций Aldo Coppola в Академии">
-              <img src="assets/academy/photos/trends_01.jpg" alt="Отработка тенденций 1" loading="lazy" />
-              <figcaption>Отработка новых тенденций · 01</figcaption>
-            </figure>
-            <figure class="photo-card js-lightbox-img" data-src="assets/academy/photos/trends_03.jpg" data-caption="Отработка новых тенденций Aldo Coppola в Академии">
-              <img src="assets/academy/photos/trends_03.jpg" alt="Отработка тенденций 2" loading="lazy" />
-              <figcaption>Отработка новых тенденций · 02</figcaption>
-            </figure>
-            <figure class="photo-card js-lightbox-img" data-src="assets/academy/photos/trends_05.jpg" data-caption="Отработка новых тенденций Aldo Coppola в Академии">
-              <img src="assets/academy/photos/trends_05.jpg" alt="Отработка тенденций 3" loading="lazy" />
-              <figcaption>Отработка новых тенденций · 03</figcaption>
-            </figure>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/dune-01.mp4" data-title="Коллекция DUNE SS 2022" aria-label="Смотреть видео — Коллекция DUNE SS 2022, ролик 1">
+              <video data-motion-preview src="assets/academy/previews/dune-01.mp4" poster="assets/academy/previews/dune-01-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/dune-01-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Коллекция DUNE SS 2022</strong>
+              </span>
+            </button>
+
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/academy/trends/dune-02.mp4" data-title="Коллекция DUNE SS 2022" aria-label="Смотреть видео — Коллекция DUNE SS 2022, ролик 2">
+              <video data-motion-preview src="assets/academy/previews/dune-02.mp4" poster="assets/academy/previews/dune-02-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/dune-02-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Коллекция DUNE SS 2022</strong>
+              </span>
+            </button>
           </div>
           <div class="rail-progress"><span data-progress-for="academyTrendsGallery"></span></div>
         </div>
         <article class="academy-mentor">
-          <img src="assets/academy/photos/kochegov_01.jpg" alt="Константин Кочегов на тренинге с командой Академии" loading="lazy" decoding="async" />
+          <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="assets/academy/mentors.mp4" data-title="Наставники, которые выросли в нашей команде" aria-label="Смотреть видео — Наставники, которые выросли в нашей команде">
+              <video data-motion-preview src="assets/academy/previews/mentors.mp4" poster="assets/academy/previews/mentors-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/mentors-motion.webp" alt="" width="256" height="144" hidden />
+            </button>
           <div>
-            <h3>Наставничество</h3>
-            <p>Если вам интересно преподавание, расскажите об этом при отклике. Возможность вести занятия или предложить авторскую программу обсуждается с Академией индивидуально.</p>
+            <h3>Наставники, которые выросли в нашей команде</h3>
+            <p>Среди наставников Aldo Coppola есть стилисты, которые выросли внутри команды. Сегодня они передают свой опыт коллегам: показывают, как работают с формой и цветом, объясняют свои решения и помогают отрабатывать техники на практике.</p>
             <a class="btn btn--outline" href="https://accademia.aldocoppola.ru/" target="_blank" rel="noopener">Программы Академии</a>
           </div>
         </article>
@@ -629,25 +564,84 @@
           </div>
         </div>
 
-        <div class="academy-pillars reveal-up">
-          <div class="ac-pill">
-            <strong>Авторские техники</strong>
-            <span>Итальянские техники стрижки и окрашивания, которые деликатно дополняют ваш почерк.</span>
+        <div class="academy-training" aria-labelledby="academyTrainingTitle">
+          <h3 class="gallery-title" id="academyTrainingTitle">Как проходит обучение в Академии</h3>
+          <div class="academy-training__grid">
+            <div class="academy-training__steps">
+              <details class="academy-step">
+                <summary><span class="academy-step__number">01</span><strong>От базовых форм к сложным техникам</strong></summary>
+                <p>В Accademia Project три ступени: от принципов построения формы до авторских техник стрижки и окрашивания, в том числе Shatush.</p>
+              </details>
+              <details class="academy-step">
+                <summary><span class="academy-step__number">02</span><strong>Демонстрация и отработка</strong></summary>
+                <p>Преподаватели показывают, как выполняют стрижки, окрашивания и укладки в Aldo Coppola. Стилисты повторяют техники на манекенах и могут продолжить практику после курса.</p>
+              </details>
+              <details class="academy-step">
+                <summary><span class="academy-step__number">03</span><strong>Новые техники из Милана</strong></summary>
+                <p>На отдельном тренинге разбирают и отрабатывают стрижки, окрашивания и укладки из сезонных коллекций Aldo Coppola, представленных на Live Show в Милане.</p>
+              </details>
+            </div>
+            <button type="button" class="cinema-card__media inline-film js-open-cinema" data-src="assets/academy/how-we-train.mp4" data-title="Как проходит обучение в Академии" aria-label="Смотреть видео — Как проходит обучение в Академии">
+              <video data-motion-preview src="assets/academy/previews/how-we-train.mp4" poster="assets/academy/previews/how-we-train-still.webp" width="384" height="216" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/academy/previews/how-we-train-motion.webp" alt="" width="256" height="144" hidden />
+            </button>
           </div>
-          <div class="ac-pill">
-            <strong>Мировой опыт</strong>
-            <span>Наставничество арт-директоров, создающих образы для главных fashion-показов Милана.</span>
-          </div>
-          <div class="ac-pill">
-            <strong>Собственный курс</strong>
-            <span>Упакуем вашу экспертизу в авторскую программу, выступления на сцене и обучение сети.</span>
-          </div>
+        </div>
+
+        <div class="academy-contacts reveal-up">
           <div class="ac-pill ac-pill--red">
             <strong>Контакты Академии</strong>
             <span><a href="https://accademia.aldocoppola.ru/">accademia.aldocoppola.ru</a><br /><a href="mailto:school@aldocoppola.ru">school@aldocoppola.ru</a></span>
           </div>
         </div>
 
+        <div class="team-directors gallery-block" aria-labelledby="directorsTitle">
+          <div class="gallery-block__head">
+            <h3 class="gallery-title" id="directorsTitle">Арт-директора команды</h3>
+            <div class="gallery-controls">
+              <button type="button" class="gal-btn" data-prev="directorsGallery" aria-label="Предыдущий портрет">←</button>
+              <button type="button" class="gal-btn gal-btn--red" data-next="directorsGallery" aria-label="Следующий портрет">→</button>
+            </div>
+          </div>
+          <div class="directors-strip h-rail" id="directorsGallery" data-gallery>
+            <div class="director-chip">
+              <img src="assets/portraits/marini.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Джампаоло Марини</strong>
+              <span>Арт-директор Aldo Coppola BoscoVesna</span>
+            </div>
+            <div class="director-chip">
+              <img src="assets/portraits/sanvido.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Альберто Санвидо</strong>
+              <span>Арт-директор Aldo Coppola Жуковка</span>
+            </div>
+            <div class="director-chip">
+              <img src="assets/portraits/castaldi.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Джузеппе Кастальди</strong>
+              <span>Арт-директор Aldo Coppola Времена Года</span>
+            </div>
+            <div class="director-chip">
+              <img src="assets/portraits/rodi.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Робертино Роди</strong>
+              <span>Арт-директор Aldo Coppola Юнимолл</span>
+            </div>
+            <div class="director-chip">
+              <img src="assets/portraits/montani.jpg" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Франческо Монтани</strong>
+              <span>Арт-директор Академии Aldo Coppola в Москве</span>
+            </div>
+            <div class="director-chip">
+              <img src="assets/portraits/yanina-kulakova.webp" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Янина Кулакова</strong>
+              <span>Арт-директор Aldo Coppola ВЭБ ЦЕНТР (Новинский)</span>
+            </div>
+            <div class="director-chip">
+              <img src="assets/portraits/zarema-nutsalkhanova.webp" alt="" width="480" height="600" loading="lazy" decoding="async" />
+              <strong>Зарема Нуцалханова</strong>
+              <span>Арт-директор Aldo Coppola ВЭБ ЦЕНТР (Новинский)</span>
+            </div>
+          </div>
+          <div class="rail-progress"><span data-progress-for="directorsGallery"></span></div>
+        </div>
       </div>
     </section>
 
@@ -671,72 +665,93 @@
               <h3 class="gallery-title">Люди Aldo Coppola от первого лица</h3>
             </div>
             <div class="gallery-controls">
-              <span class="gallery-counter" data-counter-for="mastersGallery">01 / 06</span>
+              <span class="gallery-counter" data-counter-for="mastersGallery">01 / 09</span>
               <button type="button" class="gal-btn" data-prev="mastersGallery" aria-label="Назад">←</button>
               <button type="button" class="gal-btn gal-btn--red" data-next="mastersGallery" aria-label="Вперёд">→</button>
             </div>
           </div>
 
-          <div class="h-rail" id="mastersGallery" data-gallery data-cursor="Листайте">
-            <div class="reel-card" data-cursor="Смотреть интервью">
-              <video class="js-autovideo" src="assets/masters/gennady.mp4" poster="assets/posters/gennady.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">ТОП-СТИЛИСТ</span><button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button></div>
-              <div class="reel-card__bottom">
-                <h4>Геннадий</h4>
-                <p>Топ-стилист Aldo Coppola о карьере, команде и творческой свободе</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/masters/gennady.mp4" data-poster="assets/posters/gennady-interview.jpg" data-title="Топ-стилист Геннадий" data-sub="История мастера Aldo Coppola">▶ Смотреть интервью</button>
-              </div>
-            </div>
+          <div class="h-rail" id="mastersGallery" data-gallery>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/ivan-vg.mp4" data-title="Иван · Времена Года" data-sub="История мастера" data-poster="assets/posters/ivan-vg-interview.jpg" aria-label="Смотреть интервью — Иван">
+              <video data-motion-preview src="assets/masters/previews/ivan-vg.mp4" poster="assets/masters/previews/ivan-vg-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/ivan-vg-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Иван</strong>
+                <span class="reel-card__description">ЦК Времена Года · итальянские техники и свой почерк</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть интервью">
-              <video class="js-autovideo" src="assets/masters/evgeny-lotte.mp4" poster="assets/posters/evgeny-lotte.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">LOTTE HOTEL</span><button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button></div>
-              <div class="reel-card__bottom">
-                <h4>Евгений</h4>
-                <p>ЦК Lotte Hotel · работа с требовательной светской аудиторией</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/masters/evgeny-lotte.mp4" data-poster="assets/posters/evgeny-lotte-interview.jpg" data-title="Евгений · Aldo Coppola Lotte Hotel" data-sub="История мастера">▶ Смотреть интервью</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/gennady.mp4" data-title="Топ-стилист Геннадий" data-sub="История мастера Aldo Coppola" data-poster="assets/posters/gennady-interview.jpg" aria-label="Смотреть интервью — Геннадий">
+              <video data-motion-preview src="assets/masters/previews/gennady.mp4" poster="assets/masters/previews/gennady-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/gennady-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Геннадий</strong>
+                <span class="reel-card__description">Салон BoscoVesna · Топ-стилист Aldo Coppola о карьере, команде и творческой свободе</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть интервью">
-              <video class="js-autovideo" src="assets/masters/polina-novinsky.mp4" poster="assets/posters/polina-novinsky.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">НОВИНСКИЙ</span><button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button></div>
-              <div class="reel-card__bottom">
-                <h4>Полина</h4>
-                <p>ЦК ВЭБ Центр Новинский · атмосфера и рост внутри команды</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/masters/polina-novinsky.mp4" data-poster="assets/posters/polina-novinsky-interview.jpg" data-title="Полина · ВЭБ Центр Новинский" data-sub="История мастера">▶ Смотреть интервью</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/evgeny-lotte.mp4" data-title="Евгений · Aldo Coppola Lotte Hotel" data-sub="История мастера" data-poster="assets/posters/evgeny-lotte-interview.jpg" aria-label="Смотреть интервью — Евгений">
+              <video data-motion-preview src="assets/masters/previews/evgeny-lotte.mp4" poster="assets/masters/previews/evgeny-lotte-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/evgeny-lotte-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Евгений</strong>
+                <span class="reel-card__description">ЦК Lotte Hotel · работа с требовательной светской аудиторией</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть интервью">
-              <video class="js-autovideo" src="assets/masters/ivan-vg.mp4" poster="assets/posters/ivan-vg.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">ВРЕМЕНА ГОДА</span><button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button></div>
-              <div class="reel-card__bottom">
-                <h4>Иван</h4>
-                <p>ЦК Времена Года · итальянские техники и свой почерк</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/masters/ivan-vg.mp4" data-poster="assets/posters/ivan-vg-interview.jpg" data-title="Иван · Времена Года" data-sub="История мастера">▶ Смотреть интервью</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/polina-novinsky.mp4" data-title="Полина · ВЭБ Центр Новинский" data-sub="История мастера" data-poster="assets/posters/polina-novinsky-interview.jpg" aria-label="Смотреть интервью — Полина">
+              <video data-motion-preview src="assets/masters/previews/polina-novinsky.mp4" poster="assets/masters/previews/polina-novinsky-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/polina-novinsky-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Полина</strong>
+                <span class="reel-card__description">ЦК ВЭБ Центр Новинский · атмосфера и рост внутри команды</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть интервью">
-              <video class="js-autovideo" src="assets/masters/rafael.mp4" poster="assets/posters/rafael.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">ТОП-ВИЗАЖИСТ</span><button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button></div>
-              <div class="reel-card__bottom">
-                <h4>Рафаэль</h4>
-                <p>Топ-визажист · съёмки, параллельный сервис и целостный образ</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/masters/rafael.mp4" data-poster="assets/posters/rafael-interview.jpg" data-title="Топ-визажист Рафаэль" data-sub="История мастера">▶ Смотреть интервью</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/rafael.mp4" data-title="Топ-визажист Рафаэль" data-sub="История мастера" data-poster="assets/posters/rafael-interview.jpg" aria-label="Смотреть интервью — Рафаэль">
+              <video data-motion-preview src="assets/masters/previews/rafael.mp4" poster="assets/masters/previews/rafael-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/rafael-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Рафаэль</strong>
+                <span class="reel-card__description">Топ-визажист · съёмки, параллельный сервис и целостный образ</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть интервью">
-              <video class="js-autovideo" src="assets/backstage/work-in-saloon.mp4" poster="assets/posters/work-in-saloon.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top"><span class="badge badge--red">IN SALOON</span><button type="button" class="video-sound js-sound-toggle" aria-pressed="false">Со звуком</button></div>
-              <div class="reel-card__bottom">
-                <h4>Ритм дня в салоне</h4>
-                <p>Живая атмосфера зала без суеты и конвейера</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/backstage/work-in-saloon.mp4" data-title="Работа в центре красоты Aldo Coppola" data-sub="Атмосфера дня">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/anna-vesna.mp4" data-title="Анна" data-sub="Салон BoscoVesna" aria-label="Смотреть интервью — Анна">
+              <video data-motion-preview src="assets/masters/previews/anna-vesna.mp4" poster="assets/masters/previews/anna-vesna-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/anna-vesna-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Анна</strong>
+                <span class="reel-card__description">Салон BoscoVesna</span>
+              </span>
+            </button>
+
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/artur-vesna.mp4" data-title="Артур" data-sub="Салон BoscoVesna" aria-label="Смотреть интервью — Артур">
+              <video data-motion-preview src="assets/masters/previews/artur-vesna.mp4" poster="assets/masters/previews/artur-vesna-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/artur-vesna-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Артур</strong>
+                <span class="reel-card__description">Салон BoscoVesna</span>
+              </span>
+            </button>
+
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/masters/daria-novinsky.mp4" data-title="Дарья" data-sub="Салон ВЭБ Центр Новинский" aria-label="Смотреть интервью — Дарья">
+              <video data-motion-preview src="assets/masters/previews/daria-novinsky.mp4" poster="assets/masters/previews/daria-novinsky-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/daria-novinsky-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Дарья</strong>
+                <span class="reel-card__description">Салон ВЭБ Центр Новинский</span>
+              </span>
+            </button>
+
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/backstage/work-in-saloon.mp4" data-title="Работа в центре красоты Aldo Coppola" data-sub="Атмосфера дня" aria-label="Смотреть видео — Ритм дня в салоне">
+              <video data-motion-preview src="assets/masters/previews/work-in-saloon.mp4" poster="assets/masters/previews/work-in-saloon-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/masters/previews/work-in-saloon-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Ритм дня в салоне</strong>
+                <span class="reel-card__description">Живая атмосфера зала без суеты и конвейера</span>
+              </span>
+            </button>
           </div>
           <div class="rail-progress"><span data-progress-for="mastersGallery"></span></div>
         </div>
@@ -755,7 +770,7 @@
             </div>
           </div>
 
-          <div class="h-rail" id="worksGallery" data-gallery data-cursor="Листайте">
+          <div class="h-rail" id="worksGallery" data-gallery>
             <figure class="work-card">
               <button type="button" class="work-card__open js-lightbox-img" data-src="assets/works/ipad/look-11-full.webp">
                 <img src="assets/works/ipad/look-11-preview.webp" alt="Крупные светлые локоны и объём у корней" decoding="async" />
@@ -884,36 +899,6 @@
           </div>
           <div class="rail-progress"><span data-progress-for="worksGallery"></span></div>
         </div>
-        <div class="team-directors">
-          <h3 class="gallery-title">Арт-директора команды</h3>
-        <div class="directors-strip reveal-up">
-          <div class="director-chip">
-            <img src="assets/portraits/marini.jpg" alt="" loading="lazy" decoding="async" />
-            <strong>Джампаоло Марини</strong>
-            <span>Арт-директор · BoscoVesna</span>
-          </div>
-          <div class="director-chip">
-            <img src="assets/portraits/sanvido.jpg" alt="" loading="lazy" decoding="async" />
-            <strong>Альберто Санвидо</strong>
-            <span>Арт-директор · Жуковка</span>
-          </div>
-          <div class="director-chip">
-            <img src="assets/portraits/castaldi.jpg" alt="" loading="lazy" decoding="async" />
-            <strong>Джузеппе Кастальди</strong>
-            <span>Арт-директор · Времена Года</span>
-          </div>
-          <div class="director-chip">
-            <img src="assets/portraits/rodi.jpg" alt="" loading="lazy" decoding="async" />
-            <strong>Робертино Роди</strong>
-            <span>Арт-директор · Юнимолл</span>
-          </div>
-          <div class="director-chip">
-            <img src="assets/portraits/montani.jpg" alt="" loading="lazy" decoding="async" />
-            <strong>Франческо Монтани</strong>
-            <span>Арт-директор Академии в Москве</span>
-          </div>
-        </div>
-        </div>
       </div>
     </section>
 
@@ -926,10 +911,6 @@
           </div>
           <div class="section__desc section__copy">
             <p>Опытный мастер приходит в Aldo Coppola со своим уникальным видением и индивидуальным стилем работы — и мы глубоко это ценим. Вас не будут переучивать под единый шаблон. В нашей Академии собраны легендарные авторские техники бренда, но мы искренне открыты инструментам и подходам других школ. Нам интересно, как ваш опыт соединяется с итальянским наследием, рождая новые образы и решения.</p>
-            <h3>Уникальная палитра инструментов для профессионалов</h3>
-            <p>К вашему опыту добавляются эксклюзивные технологии бренда Aldo Coppola: запатентованные инструменты, натуральное окрашивание травами Infusion, фирменный шатуш и авторские программы ухода. Вы свободно комбинируете их со своими приёмами и техниками, используете то, что близко именно вам.</p>
-            <h3>Свобода предлагать образ</h3>
-            <p>Вы ведёте клиента как стилист и арт-директор его внешности, а не просто повторяете референс с фотографии. В Aldo Coppola клиенты приходят за вашим экспертным взглядом — чтобы вместе найти решение, которое раскроет их природную красоту.</p>
           </div>
         </div>
 
@@ -946,7 +927,7 @@
             </div>
           </div>
 
-          <div class="h-rail" id="techGallery" data-gallery data-cursor="Листайте">
+          <div class="h-rail" id="techGallery" data-gallery>
             <!-- Card 1: Shatush -->
             <article class="tech-card">
               <div class="tech-card__img js-lightbox-img" data-src="assets/techniques/accessories-cone-shatush.jpg" data-caption="Фирменная техника осветления Shatush и фирменный конус-воротник Aldo Coppola">
@@ -1086,80 +1067,48 @@
               <h3 class="gallery-title">Живой бэкстейдж и публикации в прессе</h3>
             </div>
             <div class="gallery-controls">
-              <span class="gallery-counter" data-counter-for="backstageGallery">01 / 08</span>
+              <span class="gallery-counter" data-counter-for="backstageGallery">01 / 04</span>
               <button type="button" class="gal-btn" data-prev="backstageGallery" aria-label="Назад">←</button>
               <button type="button" class="gal-btn gal-btn--red" data-next="backstageGallery" aria-label="Вперёд">→</button>
             </div>
           </div>
 
-          <div class="h-rail" id="backstageGallery" data-gallery data-cursor="Листайте">
-            <div class="reel-card" id="show-akhmadullina" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/backstage/akhmadullina.mp4" poster="assets/posters/akhmadullina.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top">
-                <span class="badge badge--red">ПОКАЗ</span>
-              </div>
-              <div class="reel-card__bottom">
-                <h4>Alena Akhmadullina</h4>
-                <p>Работа команды Aldo Coppola за кулисами показа</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/backstage/akhmadullina.mp4" data-title="Показ Alena Akhmadullina" data-sub="Бэкстейдж команды стилистов Aldo Coppola">▶ Смотреть видео</button>
-              </div>
-            </div>
+          <div class="h-rail" id="backstageGallery" data-gallery>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" id="show-akhmadullina" data-src="assets/backstage/akhmadullina.mp4" data-title="Показ Alena Akhmadullina" data-sub="Бэкстейдж команды стилистов Aldo Coppola" aria-label="Смотреть видео — Alena Akhmadullina">
+              <video data-motion-preview src="assets/highlights/akhmadullina.mp4?v=portrait" poster="assets/highlights/akhmadullina-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/highlights/akhmadullina-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Alena Akhmadullina</strong>
+                <span class="reel-card__description">Работа команды Aldo Coppola за кулисами показа</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/backstage/yana.mp4" poster="assets/posters/yana.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top">
-                <span class="badge badge--red">ПОКАЗ YANA</span>
-              </div>
-              <div class="reel-card__bottom">
-                <h4>Показ YANA &amp; Даниил Берг</h4>
-                <p>Причёски под руководством арт-директора Альберто Санвидо</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/backstage/yana.mp4" data-title="Показ YANA" data-sub="Макияжи и причёски команды Aldo Coppola">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/backstage/yana.mp4" data-title="Показ YANA" data-sub="Макияжи и причёски команды Aldo Coppola" aria-label="Смотреть видео — Показ YANA &amp; Даниил Берг">
+              <video data-motion-preview src="assets/highlights/yana.mp4?v=portrait" poster="assets/highlights/yana-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/highlights/yana-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Показ YANA &amp; Даниил Берг</strong>
+                <span class="reel-card__description">Причёски под руководством арт-директора Альберто Санвидо</span>
+              </span>
+            </button>
 
-            <div class="reel-card" id="shoot-botrois" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/backstage/botrois.mp4" poster="assets/posters/botrois.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top">
-                <span class="badge badge--red">СЪЁМКА</span>
-              </div>
-              <div class="reel-card__bottom">
-                <h4>Съёмка Botrois</h4>
-                <p>Съёмка лукбука и новой коллекции fashion-бренда</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/backstage/botrois.mp4" data-title="Съёмка Botrois" data-sub="Рекламная фотосъёмка Botrois">▶ Смотреть видео</button>
-              </div>
-            </div>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" id="shoot-botrois" data-src="assets/backstage/botrois.mp4" data-title="Съёмка Botrois" data-sub="Рекламная фотосъёмка Botrois" aria-label="Смотреть видео — Съёмка Botrois">
+              <video data-motion-preview src="assets/highlights/botrois.mp4?v=portrait" poster="assets/highlights/botrois-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/highlights/botrois-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Съёмка Botrois</strong>
+                <span class="reel-card__description">Съёмка лукбука и новой коллекции fashion-бренда</span>
+              </span>
+            </button>
 
-            <div class="reel-card" data-cursor="Смотреть видео">
-              <video class="js-autovideo" src="assets/backstage/ref.mp4" poster="assets/posters/ref.jpg" muted loop playsinline preload="none"></video>
-              <div class="reel-card__top">
-                <span class="badge badge--red">СОБЫТИЕ REF</span>
-              </div>
-              <div class="reel-card__bottom">
-                <h4>Событие REF</h4>
-                <p>Александр Рогов, Ксения Собчак, Мадонна Мур, Алиса Боха</p>
-                <button type="button" class="reel-card__btn js-open-cinema" data-src="assets/backstage/ref.mp4" data-title="Мероприятие REF" data-sub="Образы команды Aldo Coppola">▶ Смотреть видео</button>
-              </div>
-            </div>
-
-            <figure class="pr-slide-card js-lightbox-img" tabindex="0" role="button" data-src="assets/techniques/pr-press-publications.jpg" data-caption="Среди изданий — Москвичка, The Blueprint, РБК Стиль, Marie Claire, The Voice, OK! и PEOPLETALK">
-              <img src="assets/techniques/pr-press-publications.jpg" alt="Коллаж с логотипами изданий и публикациями об Aldo Coppola" loading="lazy" />
-              <figcaption><strong>СМИ и глянец</strong><span>Работы и комментарии</span></figcaption>
-            </figure>
-
-            <figure class="pr-slide-card js-lightbox-img" tabindex="0" role="button" data-src="assets/techniques/pr-celebrity-looks.jpg" data-caption="Образы для Даши Костромитиной, Алеси Кафельниковой, Полины Надточий и Лизы Мартынчик">
-              <img src="assets/techniques/pr-celebrity-looks.jpg" alt="Образы звёздных клиентов Aldo Coppola в соцсетях" loading="lazy" />
-              <figcaption><strong>Звёздные клиенты</strong><span>Образы команды Aldo Coppola</span></figcaption>
-            </figure>
-
-            <figure class="pr-slide-card js-lightbox-img" tabindex="0" role="button" data-src="assets/techniques/editorial-covers-collage.jpg" data-caption="Обложки мирового глянца: L'Officiel, Cosmopolitan, Harper's Bazaar">
-              <img src="assets/techniques/editorial-covers-collage.jpg" alt="Обложки глянца" loading="lazy" />
-              <figcaption><strong>Мировой глянец</strong><span>L'Officiel · Harper's Bazaar</span></figcaption>
-            </figure>
-
-            <figure class="pr-slide-card js-lightbox-img" tabindex="0" role="button" data-src="assets/techniques/pr-yana-telegram-highlights.jpg" data-caption="О показе YANA и работе команды Aldo Coppola в Telegram пишут «Красота требует кэш», Ксения Соловьёва и «Москвичка»">
-              <img src="assets/techniques/pr-yana-telegram-highlights.jpg" alt="Три публикации в Telegram о показах YANA" loading="lazy" />
-              <figcaption><strong>Пресса о показах</strong><span>Отзывы в Telegram</span></figcaption>
-            </figure>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/backstage/ref.mp4" data-title="Мероприятие REF" data-sub="Образы команды Aldo Coppola" aria-label="Смотреть видео — Событие REF">
+              <video data-motion-preview src="assets/highlights/ref.mp4?v=portrait" poster="assets/highlights/ref-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/highlights/ref-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">Событие REF</strong>
+                <span class="reel-card__description">Александр Рогов, Ксения Собчак, Мадонна Мур, Алиса Боха</span>
+              </span>
+            </button>
           </div>
           <div class="rail-progress"><span data-progress-for="backstageGallery"></span></div>
         </div>
@@ -1167,102 +1116,130 @@
           <h3 class="media-wall__label">Сила бренда и PR-поддержка</h3>
           <ul class="press-list">
             <li class="press-entry">
-              <a href="https://www.vogue.it/moda/article/sfilata-giorgio-armani-2023-leggings-plisse-milano-fashion-week" target="_blank" rel="noopener">
-                <strong>Vogue Italia</strong>
-                <span>Причёски для показа Giorgio Armani. Роберта Беллацци и команда Aldo Coppola в Италии.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>Vogue Italia</summary>
+                <div class="press-entry__info">
+                  <p>Причёски для показа Giorgio Armani. Роберта Беллацци и команда Aldo Coppola в Италии.</p>
+                  <a href="https://www.vogue.it/moda/article/sfilata-giorgio-armani-2023-leggings-plisse-milano-fashion-week" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.elle.com/it/bellezza-beauty/capelli/a71136904/schiariture-balayage-tendenze-colore-primavera-2026/" target="_blank" rel="noopener">
-                <strong>ELLE Italia</strong>
-                <span>Тренды осветления и шатуша. Комментарий Ники Эпи из миланского ателье на виа Черва.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>ELLE Italia</summary>
+                <div class="press-entry__info">
+                  <p>Тренды осветления и шатуша. Комментарий Ники Эпи из миланского ателье на виа Черва.</p>
+                  <a href="https://www.elle.com/it/bellezza-beauty/capelli/a71136904/schiariture-balayage-tendenze-colore-primavera-2026/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.marieclaire.it/bellezza/capelli/g68054028/acconciature-milano-fashion-week-2025/" target="_blank" rel="noopener">
-                <strong>Marie Claire Italia</strong>
-                <span>Причёски с Недели моды в Милане. В материале отмечена работа итальянской команды Aldo Coppola.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>Marie Claire Italia</summary>
+                <div class="press-entry__info">
+                  <p>Причёски с Недели моды в Милане. В материале отмечена работа итальянской команды Aldo Coppola.</p>
+                  <a href="https://www.marieclaire.it/bellezza/capelli/g68054028/acconciature-milano-fashion-week-2025/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.amica.it/2026/10/15/taglio-capelli-corto-donna-2026-salone-anni-90/" target="_blank" rel="noopener">
-                <strong>AMICA</strong>
-                <span>Короткие стрижки из коллекции Chill Couture Стефано Лоренци.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>AMICA</summary>
+                <div class="press-entry__info">
+                  <p>Короткие стрижки из коллекции Chill Couture Стефано Лоренци.</p>
+                  <a href="https://www.amica.it/2026/10/15/taglio-capelli-corto-donna-2026-salone-anni-90/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.grazia.it/bellezza/make-up/giorgio-armani-primavera-estate-2020-trucco-make-up-backstage" target="_blank" rel="noopener">
-                <strong>Grazia Italia</strong>
-                <span>Бэкстейдж Giorgio Armani. В титрах указана Роберта Беллацци из Aldo Coppola Agency.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>Grazia Italia</summary>
+                <div class="press-entry__info">
+                  <p>Бэкстейдж Giorgio Armani. В титрах указана Роберта Беллацци из Aldo Coppola Agency.</p>
+                  <a href="https://www.grazia.it/bellezza/make-up/giorgio-armani-primavera-estate-2020-trucco-make-up-backstage" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.forbes.ru/forbeslife/524281-nedela-potreblenia-novye-tehnologii-v-sopinge-i-ukrasenia-epohi-vozrozdenia" target="_blank" rel="noopener">
-                <strong>Forbes Life</strong>
-                <span>Материал об авторском окрашивании Infusion Elements.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>Forbes Life</summary>
+                <div class="press-entry__info">
+                  <p>Материал об авторском окрашивании Infusion Elements.</p>
+                  <a href="https://www.forbes.ru/forbeslife/524281-nedela-potreblenia-novye-tehnologii-v-sopinge-i-ukrasenia-epohi-vozrozdenia" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://style.rbc.ru/beauty/678787299a794763f0810f44" target="_blank" rel="noopener">
-                <strong>РБК Стиль</strong>
-                <span>Тренды стрижек. Комментарии Ксении Штин из Барвихи и Альберто Санвидо из Жуковки.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>РБК Стиль</summary>
+                <div class="press-entry__info">
+                  <p>Тренды стрижек. Комментарии Ксении Штин из Барвихи и Альберто Санвидо из Жуковки.</p>
+                  <a href="https://style.rbc.ru/beauty/678787299a794763f0810f44" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://theblueprint.ru/beauty/hair/gray-blending" target="_blank" rel="noopener">
-                <strong>The Blueprint</strong>
-                <span>Как работает gray blending. Комментарий Джузеппе Кастальди, арт-директора Aldo Coppola.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>The Blueprint</summary>
+                <div class="press-entry__info">
+                  <p>Как работает gray blending. Комментарий Джузеппе Кастальди, арт-директора Aldo Coppola.</p>
+                  <a href="https://theblueprint.ru/beauty/hair/gray-blending" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://moskvichka.ru/article/places/byuti-gid-lyubimye-salony-krasoty-moskvichki" target="_blank" rel="noopener">
-                <strong>Москвичка</strong>
-                <span>Бьюти-гид с материалом о российских центрах красоты Aldo Coppola.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>Москвичка</summary>
+                <div class="press-entry__info">
+                  <p>Бьюти-гид с материалом о российских центрах красоты Aldo Coppola.</p>
+                  <a href="https://moskvichka.ru/article/places/byuti-gid-lyubimye-salony-krasoty-moskvichki" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.thevoicemag.ru/lifestyle/stil-zhizni/pobediteli-voice-beauty-awards-2026/" target="_blank" rel="noopener">
-                <strong>The Voice Mag</strong>
-                <span>Итоги VOICE Beauty Awards 2026. Aldo Coppola в номинации «Бьюти-точка».</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>The Voice Mag</summary>
+                <div class="press-entry__info">
+                  <p>Итоги VOICE Beauty Awards 2026. Aldo Coppola в номинации «Бьюти-точка».</p>
+                  <a href="https://www.thevoicemag.ru/lifestyle/stil-zhizni/pobediteli-voice-beauty-awards-2026/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://peopletalk.ru/article/kak-sdelat-prazdnichnuyu-ukladku/" target="_blank" rel="noopener">
-                <strong>PEOPLETALK</strong>
-                <span>Советы по праздничным образам от Анжелики Егерь и Виктории Курдюмовой.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>PEOPLETALK</summary>
+                <div class="press-entry__info">
+                  <p>Советы по праздничным образам от Анжелики Егерь и Виктории Курдюмовой.</p>
+                  <a href="https://peopletalk.ru/article/kak-sdelat-prazdnichnuyu-ukladku/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://umagazine.ru/stars/star_life/kak-proshel-ezhegodnyy-snezhnyy-kokteyl-yana/" target="_blank" rel="noopener">
-                <strong>U Magazine</strong>
-                <span>Кутюрный показ YANA. За макияж моделей отвечала команда Aldo Coppola.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>U Magazine</summary>
+                <div class="press-entry__info">
+                  <p>Кутюрный показ YANA. За макияж моделей отвечала команда Aldo Coppola.</p>
+                  <a href="https://umagazine.ru/stars/star_life/kak-proshel-ezhegodnyy-snezhnyy-kokteyl-yana/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://www.ok-magazine.ru/stars/chronicle/384991-gosti-snezhnogo-koktejlya-yany-raskovalovoj" target="_blank" rel="noopener">
-                <strong>OK!</strong>
-                <span>«Снежный коктейль» Яны Расковаловой. Участие Aldo Coppola в создании образов.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>OK!</summary>
+                <div class="press-entry__info">
+                  <p>«Снежный коктейль» Яны Расковаловой. Участие Aldo Coppola в создании образов.</p>
+                  <a href="https://www.ok-magazine.ru/stars/chronicle/384991-gosti-snezhnogo-koktejlya-yany-raskovalovoj" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
             <li class="press-entry">
-              <a href="https://daily.afisha.ru/beauty/2524-russko-parikmaherskiy-slovar-kak-razgovarivat-s-masterom-po-volosam/" target="_blank" rel="noopener">
-                <strong>Афиша Daily</strong>
-                <span>Парикмахерский словарь с упоминанием техники филировки Aldo Coppola.</span>
-                <span class="press-entry__action">Читать материал</span>
-              </a>
+              <details name="press-publication">
+                <summary>Афиша Daily</summary>
+                <div class="press-entry__info">
+                  <p>Парикмахерский словарь с упоминанием техники филировки Aldo Coppola.</p>
+                  <a href="https://daily.afisha.ru/beauty/2524-russko-parikmaherskiy-slovar-kak-razgovarivat-s-masterom-po-volosam/" target="_blank" rel="noopener">Читать материал</a>
+                </div>
+              </details>
             </li>
           </ul>
         </div>
@@ -1282,18 +1259,18 @@
           <div class="salon-cards" id="salonsGallery">
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/vesna_03.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/vesna-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>BoscoVesna</strong><span>Новый Арбат, 19, стр. 1</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-vesna" data-gallery aria-label="Фотографии центра красоты BoscoVesna">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vesna_03.jpg" data-caption="BoscoVesna · Новый Арбат, 19, стр. 1" aria-label="Увеличить фото 1 центра красоты BoscoVesna">
-                  <img src="assets/salons/photos/vesna_03.jpg" alt="Интерьер центра красоты BoscoVesna" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vesna-interior-1.webp" data-caption="BoscoVesna · Новый Арбат, 19, стр. 1" aria-label="Увеличить фото 1 центра красоты BoscoVesna">
+                  <img src="assets/salons/photos/vesna-interior-1.webp" alt="Рабочий зал центра красоты BoscoVesna" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vesna_01.jpg" data-caption="BoscoVesna · Новый Арбат, 19, стр. 1" aria-label="Увеличить фото 2 центра красоты BoscoVesna">
-                  <img src="assets/salons/photos/vesna_01.jpg" alt="Интерьер центра красоты BoscoVesna" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vesna-interior-2.webp" data-caption="BoscoVesna · Новый Арбат, 19, стр. 1" aria-label="Увеличить фото 2 центра красоты BoscoVesna">
+                  <img src="assets/salons/photos/vesna-interior-2.webp" alt="Интерьер центра красоты BoscoVesna" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vesna_02.jpg" data-caption="BoscoVesna · Новый Арбат, 19, стр. 1" aria-label="Увеличить фото 3 центра красоты BoscoVesna">
-                  <img src="assets/salons/photos/vesna_02.jpg" alt="Интерьер центра красоты BoscoVesna" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vesna-interior-3.webp" data-caption="BoscoVesna · Новый Арбат, 19, стр. 1" aria-label="Увеличить фото 3 центра красоты BoscoVesna">
+                  <img src="assets/salons/photos/vesna-interior-3.webp" alt="Интерьер центра красоты BoscoVesna" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
@@ -1302,23 +1279,23 @@
                   <span class="gallery-counter" data-counter-for="salon-photos-vesna">01 / 03</span>
                   <button type="button" class="gal-btn" data-next="salon-photos-vesna" aria-controls="salon-photos-vesna" aria-label="Следующее фото">→</button>
                 </div>
-                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/vesna.mp4" data-title="BoscoVesna" data-sub="Новый Арбат, 19, стр. 1" data-poster="assets/salons/photos/vesna_03.jpg">Смотреть видеотур</button>
+                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/vesna.mp4" data-title="BoscoVesna" data-sub="Новый Арбат, 19, стр. 1" data-poster="assets/salons/photos/vesna-interior-1.webp">Смотреть видеотур</button>
               </div>
             </details>
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/vg_03.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/vg-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>Времена Года</strong><span>Кутузовский проспект, 48</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-vg" data-gallery aria-label="Фотографии центра красоты Времена Года">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vg_03.jpg" data-caption="Времена Года · Кутузовский проспект, 48" aria-label="Увеличить фото 1 центра красоты Времена Года">
-                  <img src="assets/salons/photos/vg_03.jpg" alt="Интерьер центра красоты Времена Года" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vg-interior-1.webp" data-caption="Времена Года · Кутузовский проспект, 48" aria-label="Увеличить фото 1 центра красоты Времена Года">
+                  <img src="assets/salons/photos/vg-interior-1.webp" alt="Рабочий зал центра красоты Времена Года" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vg_01.jpg" data-caption="Времена Года · Кутузовский проспект, 48" aria-label="Увеличить фото 2 центра красоты Времена Года">
-                  <img src="assets/salons/photos/vg_01.jpg" alt="Интерьер центра красоты Времена Года" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vg-interior-2.webp" data-caption="Времена Года · Кутузовский проспект, 48" aria-label="Увеличить фото 2 центра красоты Времена Года">
+                  <img src="assets/salons/photos/vg-interior-2.webp" alt="Интерьер центра красоты Времена Года" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vg_02.jpg" data-caption="Времена Года · Кутузовский проспект, 48" aria-label="Увеличить фото 3 центра красоты Времена Года">
-                  <img src="assets/salons/photos/vg_02.jpg" alt="Интерьер центра красоты Времена Года" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/vg-interior-3.webp" data-caption="Времена Года · Кутузовский проспект, 48" aria-label="Увеличить фото 3 центра красоты Времена Года">
+                  <img src="assets/salons/photos/vg-interior-3.webp" alt="Интерьер центра красоты Времена Года" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
@@ -1332,18 +1309,18 @@
             </details>
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/novinsky_04.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/novinsky-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>ВЭБ Центр Новинский</strong><span>Новинский бульвар, 31</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-novinsky" data-gallery aria-label="Фотографии центра красоты ВЭБ Центр Новинский">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/novinsky_04.jpg" data-caption="ВЭБ Центр Новинский · Новинский бульвар, 31" aria-label="Увеличить фото 1 центра красоты ВЭБ Центр Новинский">
-                  <img src="assets/salons/photos/novinsky_04.jpg" alt="Интерьер центра красоты ВЭБ Центр Новинский" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/novinsky-interior-1.webp" data-caption="ВЭБ Центр Новинский · Новинский бульвар, 31" aria-label="Увеличить фото 1 центра красоты ВЭБ Центр Новинский">
+                  <img src="assets/salons/photos/novinsky-interior-1.webp" alt="Рабочий зал центра красоты ВЭБ Центр Новинский" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/novinsky_01.jpg" data-caption="ВЭБ Центр Новинский · Новинский бульвар, 31" aria-label="Увеличить фото 2 центра красоты ВЭБ Центр Новинский">
-                  <img src="assets/salons/photos/novinsky_01.jpg" alt="Интерьер центра красоты ВЭБ Центр Новинский" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/novinsky-interior-2.webp" data-caption="ВЭБ Центр Новинский · Новинский бульвар, 31" aria-label="Увеличить фото 2 центра красоты ВЭБ Центр Новинский">
+                  <img src="assets/salons/photos/novinsky-interior-2.webp" alt="Интерьер центра красоты ВЭБ Центр Новинский" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/novinsky_03.jpg" data-caption="ВЭБ Центр Новинский · Новинский бульвар, 31" aria-label="Увеличить фото 3 центра красоты ВЭБ Центр Новинский">
-                  <img src="assets/salons/photos/novinsky_03.jpg" alt="Интерьер центра красоты ВЭБ Центр Новинский" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/novinsky-interior-3.webp" data-caption="ВЭБ Центр Новинский · Новинский бульвар, 31" aria-label="Увеличить фото 3 центра красоты ВЭБ Центр Новинский">
+                  <img src="assets/salons/photos/novinsky-interior-3.webp" alt="Интерьер центра красоты ВЭБ Центр Новинский" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
@@ -1352,29 +1329,32 @@
                   <span class="gallery-counter" data-counter-for="salon-photos-novinsky">01 / 03</span>
                   <button type="button" class="gal-btn" data-next="salon-photos-novinsky" aria-controls="salon-photos-novinsky" aria-label="Следующее фото">→</button>
                 </div>
-                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/novinsky.mp4" data-title="ВЭБ Центр Новинский" data-sub="Новинский бульвар, 31" data-poster="assets/salons/photos/novinsky_04.jpg">Смотреть видеотур</button>
+                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/novinsky.mp4" data-title="ВЭБ Центр Новинский" data-sub="Новинский бульвар, 31" data-poster="assets/salons/photos/novinsky-interior-1.webp">Смотреть видеотур</button>
               </div>
             </details>
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/lotte_04.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/lotte-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>Lotte Hotel</strong><span>Новинский бульвар, 8/2</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-lotte" data-gallery aria-label="Фотографии центра красоты Lotte Hotel">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte_04.jpg" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 1 центра красоты Lotte Hotel">
-                  <img src="assets/salons/photos/lotte_04.jpg" alt="Интерьер центра красоты Lotte Hotel" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte-interior-1.webp" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 1 центра красоты Lotte Hotel">
+                  <img src="assets/salons/photos/lotte-interior-1.webp" alt="Рабочий зал центра красоты Lotte Hotel" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte_01.jpg" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 2 центра красоты Lotte Hotel">
-                  <img src="assets/salons/photos/lotte_01.jpg" alt="Интерьер центра красоты Lotte Hotel" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte-interior-2.webp" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 2 центра красоты Lotte Hotel">
+                  <img src="assets/salons/photos/lotte-interior-2.webp" alt="Интерьер центра красоты Lotte Hotel" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte_03.jpg" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 3 центра красоты Lotte Hotel">
-                  <img src="assets/salons/photos/lotte_03.jpg" alt="Интерьер центра красоты Lotte Hotel" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte-interior-3.webp" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 3 центра красоты Lotte Hotel">
+                  <img src="assets/salons/photos/lotte-interior-3.webp" alt="Интерьер центра красоты Lotte Hotel" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/lotte-interior-4.webp" data-caption="Lotte Hotel · Новинский бульвар, 8/2" aria-label="Увеличить фото 4 центра красоты Lotte Hotel">
+                  <img src="assets/salons/photos/lotte-interior-4.webp" alt="Интерьер центра красоты Lotte Hotel" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
                 <div class="salon-card__controls">
                   <button type="button" class="gal-btn" data-prev="salon-photos-lotte" aria-controls="salon-photos-lotte" aria-label="Предыдущее фото">←</button>
-                  <span class="gallery-counter" data-counter-for="salon-photos-lotte">01 / 03</span>
+                  <span class="gallery-counter" data-counter-for="salon-photos-lotte">01 / 04</span>
                   <button type="button" class="gal-btn" data-next="salon-photos-lotte" aria-controls="salon-photos-lotte" aria-label="Следующее фото">→</button>
                 </div>
 
@@ -1382,21 +1362,21 @@
             </details>
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/zhukovka_02.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/zhukovka-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>Жуковка</strong><span>Рублёво-Успенское шоссе, 204</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-zhukovka" data-gallery aria-label="Фотографии центра красоты Жуковка">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka_02.jpg" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 1 центра красоты Жуковка">
-                  <img src="assets/salons/photos/zhukovka_02.jpg" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka-interior-1.webp" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 1 центра красоты Жуковка">
+                  <img src="assets/salons/photos/zhukovka-interior-1.webp" alt="Рабочий зал центра красоты Жуковка" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka_01.jpg" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 2 центра красоты Жуковка">
-                  <img src="assets/salons/photos/zhukovka_01.jpg" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka-interior-2.webp" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 2 центра красоты Жуковка">
+                  <img src="assets/salons/photos/zhukovka-interior-2.webp" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka_03.jpg" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 3 центра красоты Жуковка">
-                  <img src="assets/salons/photos/zhukovka_03.jpg" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka-interior-3.webp" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 3 центра красоты Жуковка">
+                  <img src="assets/salons/photos/zhukovka-interior-3.webp" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka_04.jpg" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 4 центра красоты Жуковка">
-                  <img src="assets/salons/photos/zhukovka_04.jpg" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/zhukovka-interior-4.webp" data-caption="Жуковка · Рублёво-Успенское шоссе, 204" aria-label="Увеличить фото 4 центра красоты Жуковка">
+                  <img src="assets/salons/photos/zhukovka-interior-4.webp" alt="Интерьер центра красоты Жуковка" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
@@ -1405,51 +1385,54 @@
                   <span class="gallery-counter" data-counter-for="salon-photos-zhukovka">01 / 04</span>
                   <button type="button" class="gal-btn" data-next="salon-photos-zhukovka" aria-controls="salon-photos-zhukovka" aria-label="Следующее фото">→</button>
                 </div>
-                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/zhukovka.mp4" data-title="Жуковка" data-sub="Рублёво-Успенское шоссе, 204" data-poster="assets/salons/photos/zhukovka_02.jpg">Смотреть видеотур</button>
+                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/zhukovka.mp4" data-title="Жуковка" data-sub="Рублёво-Успенское шоссе, 204" data-poster="assets/salons/photos/zhukovka-interior-1.webp">Смотреть видеотур</button>
               </div>
             </details>
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/barvikha_03.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/barvikha-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>Барвиха Luxury Village</strong><span>Рублёво-Успенское шоссе, 114</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-barvikha" data-gallery aria-label="Фотографии центра красоты Барвиха Luxury Village">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha_03.jpg" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 1 центра красоты Барвиха Luxury Village">
-                  <img src="assets/salons/photos/barvikha_03.jpg" alt="Интерьер центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha-interior-1.webp" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 1 центра красоты Барвиха Luxury Village">
+                  <img src="assets/salons/photos/barvikha-interior-1.webp" alt="Рабочий зал центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha_01.jpg" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 2 центра красоты Барвиха Luxury Village">
-                  <img src="assets/salons/photos/barvikha_01.jpg" alt="Интерьер центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha-interior-2.webp" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 2 центра красоты Барвиха Luxury Village">
+                  <img src="assets/salons/photos/barvikha-interior-2.webp" alt="Интерьер центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha_04.jpg" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 3 центра красоты Барвиха Luxury Village">
-                  <img src="assets/salons/photos/barvikha_04.jpg" alt="Интерьер центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha-interior-3.webp" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 3 центра красоты Барвиха Luxury Village">
+                  <img src="assets/salons/photos/barvikha-interior-3.webp" alt="Интерьер центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
+                </button>
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/barvikha-interior-4.webp" data-caption="Барвиха Luxury Village · Рублёво-Успенское шоссе, 114" aria-label="Увеличить фото 4 центра красоты Барвиха Luxury Village">
+                  <img src="assets/salons/photos/barvikha-interior-4.webp" alt="Интерьер центра красоты Барвиха Luxury Village" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
                 <div class="salon-card__controls">
                   <button type="button" class="gal-btn" data-prev="salon-photos-barvikha" aria-controls="salon-photos-barvikha" aria-label="Предыдущее фото">←</button>
-                  <span class="gallery-counter" data-counter-for="salon-photos-barvikha">01 / 03</span>
+                  <span class="gallery-counter" data-counter-for="salon-photos-barvikha">01 / 04</span>
                   <button type="button" class="gal-btn" data-next="salon-photos-barvikha" aria-controls="salon-photos-barvikha" aria-label="Следующее фото">→</button>
                 </div>
-                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/barvikha.mp4" data-title="Барвиха Luxury Village" data-sub="Рублёво-Успенское шоссе, 114" data-poster="assets/salons/photos/barvikha_03.jpg">Смотреть видеотур</button>
+                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/barvikha.mp4" data-title="Барвиха Luxury Village" data-sub="Рублёво-Успенское шоссе, 114" data-poster="assets/salons/photos/barvikha-interior-1.webp">Смотреть видеотур</button>
               </div>
             </details>
             <details class="salon-card" name="beauty-centers">
               <summary class="salon-card__summary">
-                <img src="assets/salons/photos/unimall_03.jpg" alt="" width="144" height="90" loading="lazy" decoding="async" />
+                <img src="assets/salons/photos/unimall-cover.webp" alt="" width="144" height="90" loading="lazy" decoding="async" />
                 <span><strong>Юнимолл</strong><span>Новорижское шоссе, 6 км от МКАД</span></span>
               </summary>
               <div class="h-rail salon-card__photos" id="salon-photos-unimall" data-gallery aria-label="Фотографии центра красоты Юнимолл">
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall_03.jpg" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 1 центра красоты Юнимолл">
-                  <img src="assets/salons/photos/unimall_03.jpg" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall-interior-1.webp" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 1 центра красоты Юнимолл">
+                  <img src="assets/salons/photos/unimall-interior-1.webp" alt="Рабочий зал центра красоты Юнимолл" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall_01.jpg" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 2 центра красоты Юнимолл">
-                  <img src="assets/salons/photos/unimall_01.jpg" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall-interior-2.webp" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 2 центра красоты Юнимолл">
+                  <img src="assets/salons/photos/unimall-interior-2.webp" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall_04.jpg" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 3 центра красоты Юнимолл">
-                  <img src="assets/salons/photos/unimall_04.jpg" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall-interior-3.webp" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 3 центра красоты Юнимолл">
+                  <img src="assets/salons/photos/unimall-interior-3.webp" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
                 </button>
-                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall_02.jpg" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 4 центра красоты Юнимолл">
-                  <img src="assets/salons/photos/unimall_02.jpg" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
+                <button type="button" class="salon-card__photo js-lightbox-img" data-src="assets/salons/photos/unimall-interior-4.webp" data-caption="Юнимолл · Новорижское шоссе, 6 км от МКАД" aria-label="Увеличить фото 4 центра красоты Юнимолл">
+                  <img src="assets/salons/photos/unimall-interior-4.webp" alt="Интерьер центра красоты Юнимолл" loading="lazy" decoding="async" />
                 </button>
               </div>
               <div class="salon-card__details">
@@ -1458,7 +1441,7 @@
                   <span class="gallery-counter" data-counter-for="salon-photos-unimall">01 / 04</span>
                   <button type="button" class="gal-btn" data-next="salon-photos-unimall" aria-controls="salon-photos-unimall" aria-label="Следующее фото">→</button>
                 </div>
-                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/unimall.mp4" data-title="Юнимолл" data-sub="Новорижское шоссе, 6 км от МКАД" data-poster="assets/salons/photos/unimall_03.jpg">Смотреть видеотур</button>
+                <button type="button" class="btn btn--outline salon-card__tour js-open-cinema" data-src="assets/salons/tours/unimall.mp4" data-title="Юнимолл" data-sub="Новорижское шоссе, 6 км от МКАД" data-poster="assets/salons/photos/unimall-interior-1.webp">Смотреть видеотур</button>
               </div>
             </details>
           </div>
@@ -1490,20 +1473,6 @@
           <h2 class="section__title">Доход <span class="text-red">и график</span></h2>
         </div>
 
-        <h3 class="gallery-title career-paths-title">Работа в центре красоты и проекты бренда</h3>
-        <div class="tracks-grid reveal-up">
-          <div class="track-card">
-            <h4>Работа с клиентами</h4>
-            <p>Развивайте свою специализацию в стрижках, окрашивании или укладках в центре красоты.</p>
-            <a href="#techniques">Авторские техники</a>
-          </div>
-          <div class="track-card track-card--dark">
-            <h4>Работа с клиентами и проекты</h4>
-            <p>Совмещайте работу в центре красоты с участием в съёмках и показах.</p>
-            <a href="#backstageGallery">Съёмки и показы команды</a>
-          </div>
-        </div>
-
         <div class="conditions-grid">
           <div class="conditions-details">
             <details>
@@ -1526,7 +1495,7 @@
               <summary>Как мы работаем с приватностью клиентов?</summary>
               <p>Мы соблюдаем конфиденциальность и бережно относимся к приватности каждого клиента.</p>
             </details>
-            <a href="#apply" class="btn btn--outline">Обсудить условия с HR</a>
+            <a href="#apply" class="btn btn--outline">Связаться с нами</a>
           </div>
 
           <div class="income-calculator" id="incomeCalculator" aria-labelledby="incomeCalculatorTitle">
@@ -1556,11 +1525,15 @@
       <div class="container">
         <div class="apply-box reveal-up">
           <div class="apply-box__left">
-            <div class="eyebrow eyebrow--light"><span class="dot-white"></span>КОНФИДЕНЦИАЛЬНЫЙ ДИАЛОГ</div>
             <h2>ГОТОВЫ ПОЗНАКОМИТЬСЯ <br />ЗА ЧАШКОЙ КОФЕ?</h2>
             <p>
-              Свяжитесь с нами для конфиденциального разговора с представителем бренда в одном из 7 наших центров красоты. Мы уважаем вашу приватность и текущий статус: встреча проходит спокойно, без формальностей — познакомимся, покажем рабочее пространство и обсудим ваши материалы и цели.
+              Вы можете связаться с нами самостоятельно,<br />
+              либо заполните форму обратной связи и мы с вами свяжемся
             </p>
+            <div class="apply-box__contacts">
+              <a href="mailto:hr@aldocoppola.ru">hr@aldocoppola.ru</a>
+              <a href="tel:+79031624483">+7 903 162-44-83</a>
+            </div>
           </div>
 
           <form class="apply-form" id="applyForm" method="post" aria-labelledby="applyFormTitle">
@@ -1599,7 +1572,7 @@
                 </div>
               </div>
               <div class="form-row">
-                <label for="apply-note">Добавьте ссылки на резюме, портфолио, соцсети</label>
+                <label for="apply-note">При желании <strong>добавьте ссылки на резюме, портфолио, соцсети</strong></label>
                 <textarea id="apply-note" name="note" rows="3" maxlength="1500"></textarea>
               </div>
             </fieldset>
@@ -1612,22 +1585,13 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer__grid">
+    <div class="container">
       <div class="footer__brand">
         <img src="assets/brand/logo-aldo-coppola.png" alt="Aldo Coppola" />
         <div>
           <p>Итальянские центры красоты с 1965 года · В России с 1996 года.<br /><a href="mailto:hr@aldocoppola.ru">hr@aldocoppola.ru</a></p>
         </div>
       </div>
-      <ul class="footer__salons">
-        <li>Aldo Coppola BoscoVesna · Новый Арбат, 19</li>
-        <li>Aldo Coppola Времена Года · Кутузовский пр-т, 48</li>
-        <li>Aldo Coppola ВЭБ Центр · Новинский б-р, 31</li>
-        <li>Aldo Coppola Lotte Hotel · Новинский б-р, 8/2</li>
-        <li>Aldo Coppola Жуковка · Рублёво-Успенское ш., 204</li>
-        <li>Aldo Coppola Барвиха Luxury Village · д. 114</li>
-        <li>Aldo Coppola Юнимолл · Новорижское ш., 6 км</li>
-      </ul>
     </div>
   </footer>
 
@@ -1645,6 +1609,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=academy-previews" defer></script>
+  <script src="app.js?v=editorial-update" defer></script>
 </body>
 </html>
