@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;family=Roboto:wght@300;400;500;700&amp;family=Sofia+Sans+Condensed:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=editorial-update" />
+  <link rel="stylesheet" href="styles.css?v=vertical-award-gallery" />
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" focusable="false">
@@ -1024,38 +1024,18 @@
           </p>
         </div>
 
-        <!-- PR Highlights & Award Grid -->
-        <div class="pr-bento">
-          <div class="pr-bento__media reveal-up">
-            <div class="fashion-houses">
-              <div class="fashion-houses__col">
-                <span class="mini-label">МИРОВЫЕ ДОМА МОДЫ</span>
-                <p>Giorgio Armani · Valentino · Gianfranco Ferré · Missoni · Versace · Fendi · Prada · Roberto Cavalli · Chanel (Москва)</p>
-              </div>
-              <div class="fashion-houses__col">
-                <span class="mini-label">РОССИЙСКИЕ КУТЮРЬЕ И БРЕНДЫ</span>
-                <p>YANA, ALENA AKHMADULLINA, YUDADHKIN, CHAPURIN, YANINA COUTURE, BOTROIS</p>
-              </div>
-              <div class="fashion-houses__col">
-                <span class="mini-label">ВЕЛИКИЕ ФОТОГРАФЫ</span>
-                <p>Оливьеро Тоскани · Хельмут Ньютон · Дэвид Бейли · Хорст П. Хорст · Фабрицио Ферри · Джан Паоло Барбьери · Хавьер Вальонрат</p>
-              </div>
-            </div>
+        <div class="fashion-houses reveal-up">
+          <div class="fashion-houses__col">
+            <span class="mini-label">МИРОВЫЕ ДОМА МОДЫ</span>
+            <p>Giorgio Armani · Valentino · Gianfranco Ferré · Missoni · Versace · Fendi · Prada · Roberto Cavalli · Chanel (Москва)</p>
           </div>
-
-          <!-- Voice Beauty Awards 2026 Feature Card -->
-          <div class="pr-award-card reveal-up">
-            <div class="pr-award-card__media">
-              <img class="pr-award-card__poster" src="assets/awards/voice-awards-stage.jpg" alt="Альберто Санвидо на церемонии VOICE Beauty Awards 2026" loading="lazy" />
-              <video class="js-autovideo js-award-video" src="assets/awards/voice-awards-stage.mp4" poster="assets/awards/voice-awards-stage.jpg" muted loop playsinline preload="none"></video>
-              <button type="button" class="video-sound js-sound-toggle" aria-label="Звук видео" aria-pressed="false"><svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#speakerIcon" /><path class="sound-icon__waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" /><path class="sound-icon__slash" d="m3 3 18 18" /></svg></button>
-            </div>
-            <div class="pr-award-card__info">
-              <span class="badge badge--red">THE VOICE BEAUTY AWARDS 2026</span>
-              <h4>Победа в номинации «Бьюти-точка»</h4>
-              <p>Награду принял арт-директор Aldo Coppola Жуковка Альберто Санвидо.</p>
-
-            </div>
+          <div class="fashion-houses__col">
+            <span class="mini-label">РОССИЙСКИЕ КУТЮРЬЕ И БРЕНДЫ</span>
+            <p>YANA, ALENA AKHMADULLINA, YUDADHKIN, CHAPURIN, YANINA COUTURE, BOTROIS</p>
+          </div>
+          <div class="fashion-houses__col">
+            <span class="mini-label">ВЕЛИКИЕ ФОТОГРАФЫ</span>
+            <p>Оливьеро Тоскани · Хельмут Ньютон · Дэвид Бейли · Хорст П. Хорст · Фабрицио Ферри · Джан Паоло Барбьери · Хавьер Вальонрат</p>
           </div>
         </div>
 
@@ -1067,13 +1047,22 @@
               <h3 class="gallery-title">Живой бэкстейдж и публикации в прессе</h3>
             </div>
             <div class="gallery-controls">
-              <span class="gallery-counter" data-counter-for="backstageGallery">01 / 04</span>
+              <span class="gallery-counter" data-counter-for="backstageGallery">01 / 05</span>
               <button type="button" class="gal-btn" data-prev="backstageGallery" aria-label="Назад">←</button>
               <button type="button" class="gal-btn gal-btn--red" data-next="backstageGallery" aria-label="Вперёд">→</button>
             </div>
           </div>
 
           <div class="h-rail" id="backstageGallery" data-gallery>
+            <button type="button" class="reel-card reel-card--preview js-open-cinema" data-src="assets/awards/voice-beauty-awards-vertical.mp4" data-title="The Voice Beauty Awards 2026" data-sub="Победа в номинации «Бьюти-точка»" data-poster="assets/awards/voice-beauty-awards-vertical.webp" aria-label="Смотреть видео — The Voice Beauty Awards 2026">
+              <video data-motion-preview src="assets/highlights/voice-awards.mp4?v=portrait" poster="assets/highlights/voice-awards-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img class="motion-preview__fallback" data-src="assets/highlights/voice-awards-motion.webp" alt="" width="144" height="256" hidden />
+              <span class="reel-card__bottom">
+                <strong class="reel-card__title">The Voice Beauty Awards 2026</strong>
+                <span class="reel-card__description">Победа в номинации «Бьюти-точка»<br />Награду принял арт-директор Aldo Coppola Жуковка Альберто Санвидо.</span>
+              </span>
+            </button>
+
             <button type="button" class="reel-card reel-card--preview js-open-cinema" id="show-akhmadullina" data-src="assets/backstage/akhmadullina.mp4" data-title="Показ Alena Akhmadullina" data-sub="Бэкстейдж команды стилистов Aldo Coppola" aria-label="Смотреть видео — Alena Akhmadullina">
               <video data-motion-preview src="assets/highlights/akhmadullina.mp4?v=portrait" poster="assets/highlights/akhmadullina-still.webp" width="216" height="384" muted loop playsinline preload="none" aria-hidden="true"></video>
               <img class="motion-preview__fallback" data-src="assets/highlights/akhmadullina-motion.webp" alt="" width="144" height="256" hidden />
@@ -1609,6 +1598,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=editorial-update" defer></script>
+  <script src="app.js?v=vertical-award-gallery" defer></script>
 </body>
 </html>

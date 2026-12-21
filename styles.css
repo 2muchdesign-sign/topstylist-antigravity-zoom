@@ -1309,24 +1309,6 @@ a {
 /* =========================================================
    PR & MEDIA BENTO + REELS
 ========================================================= */
-.pr-bento {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 24px;
-  align-items: start;
-  margin-bottom: 52px;
-}
-
-.pr-bento__media {
-  background: var(--bg-dark-elev);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
 .media-wall {
   margin-top: 42px;
 }
@@ -1351,8 +1333,11 @@ a {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-light);
+  margin-bottom: 52px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-dark-elev);
 }
 
 .mini-label {
@@ -1368,65 +1353,6 @@ a {
   margin: 0;
   font-size: 12.5px;
   color: rgba(255, 255, 255, 0.78);
-}
-
-.pr-award-card {
-  background: var(--red);
-  color: var(--white);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.pr-award-card__media {
-  position: relative;
-  background: var(--bg-dark);
-}
-
-.pr-award-card__poster,
-.pr-award-card__media video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-
-.pr-award-card__media video {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.pr-award-card__media video.is-playing {
-  opacity: 1;
-}
-
-.pr-award-card__media .video-sound {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-}
-
-.pr-award-card__info {
-  padding: 22px;
-}
-
-.pr-award-card__info h4 {
-  font-family: var(--font-display);
-  font-size: 28px;
-  text-transform: uppercase;
-  margin: 10px 0 8px;
-  line-height: 1.02;
-}
-
-.pr-award-card__info p {
-  margin: 0;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.pr-award-card__info p + p {
-  margin-top: 8px;
 }
 
 /* Vertical Video Reels (Backstage, Academy, Masters) */
@@ -2129,7 +2055,6 @@ a {
 @media (max-width: 1180px) {
   .cinema-grid { grid-template-columns: 1fr; }
   .milan-split { grid-template-columns: minmax(0, 1fr); }
-  .pr-bento,
   .apply-box,
   .section__header--split {
     grid-template-columns: 1fr;

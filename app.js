@@ -148,42 +148,6 @@
   window.addEventListener('pageshow', refreshMotionPreviews);
   reducedMotion.addEventListener('change', refreshMotionPreviews);
 
-  var awardVideo = document.querySelector('.js-award-video');
-  if (awardVideo) {
-    awardVideo.addEventListener('playing', function () {
-      awardVideo.classList.add('is-playing');
-    });
-    ['pause', 'waiting', 'error'].forEach(function (event) {
-      awardVideo.addEventListener(event, function () {
-        awardVideo.classList.remove('is-playing');
-      });
-    });
-  }
-
-  // Inline sound toggles share a stable label and follow the video's mute state.
-  document.querySelectorAll('.js-sound-toggle').forEach(function (button) {
-    var card = button.closest('.cinema-card, .reel-card, .milan-video-box, .pr-award-card__media');
-    var video = card && card.querySelector('video');
-    if (!video) return;
-
-    function updatePressedState() {
-      button.setAttribute('aria-pressed', String(!video.muted));
-    }
-
-    video.addEventListener('volumechange', updatePressedState);
-    updatePressedState();
-
-    button.addEventListener('click', function (event) {
-      event.stopPropagation();
-      var enableSound = video.muted;
-      autoVideos.forEach(function (otherVideo) {
-        if (otherVideo !== video) otherVideo.muted = true;
-      });
-      video.muted = !enableSound;
-      if (enableSound) video.play().catch(function () {});
-    });
-  });
-
   // 6. Horizontal Galleries (Drag, Buttons, Progress Bar, Counter)
   function updateGalleryUI(rail) {
     var id = rail.id;
@@ -199,10 +163,12 @@
       var visibleItems = Array.from(rail.children).filter(function (item) { return !item.hidden; });
       var total = visibleItems.length || 1;
       var currentIdx = 1;
-      var railLeft = rail.getBoundingClientRect().left;
-      for (var i = 0; i < visibleItems.length; i++) {
-        if (visibleItems[i].getBoundingClientRect().left <= railLeft + 48) {
-          currentIdx = i + 1;
+      if (rail.scrollLeft > 1) {
+        var railLeft = rail.getBoundingClientRect().left;
+        for (var i = 0; i < visibleItems.length; i++) {
+          if (visibleItems[i].getBoundingClientRect().left <= railLeft + 48) {
+            currentIdx = i + 1;
+          }
         }
       }
       counter.textContent = String(currentIdx).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
